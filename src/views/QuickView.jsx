@@ -144,7 +144,6 @@ function Education() {
         <article key={item.title}>
           <h3>{item.title}</h3>
           <p className="meta">{item.school}<br />{item.dates}</p>
-          <p><strong>{item.result}</strong></p>
         </article>
       ))}
       <p className="small">{schooling.school}: {schooling.results.join(', ')}</p>
