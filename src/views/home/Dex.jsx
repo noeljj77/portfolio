@@ -22,16 +22,25 @@ export default function Dex() {
         <div className="device-hold">
           <div className="device">
             <div className="device-top" aria-hidden="true">
-              <i className="lens" key={active.id} /><i className="led" /><i className="led" /><i className="led" />
+              <i className="lens" key={active.id} /><i className="led" /><i className="led" /><i className="led" /><i className="grille" />
             </div>
-            <div className="screen" aria-hidden="true">
-              {projects.map((project, i) => (
-                <div key={project.id} className="mon" data-on={i === index || undefined}>
-                  <PokeSprite dex={party[project.id].dex} scale={2} />
-                </div>
-              ))}
-              <i className="scan" key={`scan-${active.id}`} />
-              <p className="readout"><span>{number(mon.dex)}</span><span>{mon.pokemon}</span></p>
+            <div className="screen" aria-hidden="true" style={{ '--n': index }}>
+              <p className="screen-top"><span>POKéDEX</span><span>{index + 1}/{projects.length}</span></p>
+              <div className="stand">
+                <i className="big-ball" />
+                {projects.map((project, i) => (
+                  <div key={project.id} className="mon" data-on={i === index || undefined}>
+                    <PokeSprite dex={party[project.id].dex} scale={2} />
+                  </div>
+                ))}
+                <i className="scan" key={`scan-${active.id}`} />
+              </div>
+              <div className="info g3">
+                <p><span>{number(mon.dex)}</span> <span>{mon.pokemon.toUpperCase()}</span></p>
+                <p>{mon.kind} Pokémon</p>
+                <p className="plates">{mon.types.map((type) => <b key={type} data-type={type}>{type.toUpperCase()}</b>)}</p>
+                <p className="size"><span>HT {mon.height}</span> <span>WT {mon.weight}</span></p>
+              </div>
             </div>
             <div className="device-keys">
               <button type="button" onClick={() => jumpTo(IDS[index - 1])} disabled={index === 0} aria-label="Previous project"><i className="up" /></button>
