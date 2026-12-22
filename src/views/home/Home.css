@@ -1,0 +1,42 @@
+.home { background: var(--deep); color: var(--ink); font: 400 1.0625rem/1.6 var(--text); overflow-x: clip; }
+.home :is(h2, h3) { text-wrap: balance; }
+.home h2 { font-size: clamp(1.25rem, 2.6vw, 1.875rem); line-height: 1.5; }
+.home strong { font-weight: 700; }
+.home a { color: var(--link); text-underline-offset: 0.2em; }
+.home :is(section, article, li):focus { outline: none; }
+.home > main > section:not(.hero) { width: min(70rem, 100% - 2.5rem); margin-inline: auto; scroll-margin-top: 4.5rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.5rem 1.15rem;
+  font: 0.75rem/1.4 var(--head); text-decoration: none; border: 3px solid currentColor; transition: transform 0.12s steps(2);
+}
+.home .btn { color: var(--ink); }
+.home .btn.main { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 5px 0 #7d1a1d; }
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: translateY(2px); }
+
+/* A Poké Ball in plain CSS: two halves, a band and a button. */
+.ball { display: inline-block; flex: none; width: 1.25em; height: 1.25em; border-radius: 50%; border: 2px solid #05080c; background: radial-gradient(circle, #fff 0 16%, #05080c 17% 27%, transparent 28%), linear-gradient(var(--red) 0 43%, #05080c 43% 57%, #f2f5f4 57%); box-shadow: 0 0 0 1px #4a5c68; }
+
+.bar { position: fixed; inset: 0 0 auto; z-index: 5; background: var(--deep); }
+.bar-in { width: min(70rem, 100% - 2.5rem); margin-inline: auto; min-height: 60px; display: flex; align-items: center; gap: 1.75rem; }
+.bar nav { display: flex; gap: 1.5rem; margin-left: auto; }
+.home .bar a { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; color: var(--ink); text-decoration: none; }
+.home .bar .brand { font: 0.75rem var(--head); }
+.brand .ball { font-size: 1.05rem; transform: rotate(calc(var(--p, 0) * 1440deg)); }
+.bar nav a { border-block: 3px solid transparent; }
+.bar nav a:hover { color: var(--gold); }
+.bar nav a[aria-current] { color: var(--gold); border-bottom-color: var(--gold); }
+.home .bar .play-link { padding: 0 0.9rem; border: 2px solid var(--gold); color: var(--gold); font: 0.6875rem var(--head); min-height: 40px; }
+.play-link:hover { background: var(--gold); color: var(--dark) !important; }
+/* Page progress, drawn like an experience bar. */
+.exp { height: 4px; background: var(--link); transform-origin: left; transform: scaleX(var(--p, 0)); }
+@media (max-width: 860px) {
+  .bar-in { gap: 0.75rem; }
+  .bar nav { gap: 1rem; }
+  .bar nav a:is([href$='about'], [href$='experience'], [href$='skills']) { display: none; }
+  .home .bar .brand { font-size: 0; gap: 0; }
+  .brand .ball { font-size: 1.4rem; }
+}
+.home .skip { position: fixed; z-index: 6; left: 1rem; top: -5rem; padding: 0.75rem 1rem; background: var(--gold); color: var(--dark); }
+.home .skip:focus { top: 0.5rem; }
