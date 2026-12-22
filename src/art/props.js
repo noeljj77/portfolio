@@ -6,21 +6,23 @@ const draw = (w, h, paint) => {
   return canvas
 }
 
-/** Round tree, two tiles wide. */
+// Leaf clumps that make up a tree's crown: x, y, radius.
+const CLUMPS = [[9, 20, 7], [23, 20, 7], [16, 22, 8], [8, 12, 7], [24, 12, 7], [16, 8, 8], [16, 15, 9]]
+
+/** Leafy tree, two tiles wide. */
 export const tree = () =>
   draw(32, 38, (p) => {
-    p(12, 27, 8, 10, 'k')
-    p(13, 27, 6, 9, 'n')
-    p(16, 27, 3, 9, 'N')
-    disc(p, 16, 16, 15, 'k')
-    disc(p, 16, 16, 14, 'e')
-    disc(p, 15, 14, 12, 'G')
-    disc(p, 13, 11, 7, 'g')
-    for (const [x, y] of [[20, 9], [23, 15], [18, 19], [11, 21], [6, 17], [25, 20]]) {
+    p(12, 27, 8, 11, 'k')
+    p(13, 27, 6, 10, 'n')
+    p(16, 27, 3, 10, 'N')
+    for (const [x, y, r] of CLUMPS) disc(p, x, y, r + 1, 'k')
+    for (const [x, y, r] of CLUMPS) disc(p, x, y, r, 'e')
+    for (const [x, y, r] of CLUMPS) disc(p, x - 1, y - 2, r - 2, 'G')
+    for (const [x, y, r] of CLUMPS.slice(3)) disc(p, x - 2, y - 3, r - 4, 'g')
+    for (const [x, y] of [[6, 21], [19, 24], [24, 19], [12, 14], [21, 9], [14, 19]]) {
       p(x, y, 3, 1, 'e')
-      p(x + 1, y - 1, 1, 1, 'e')
+      p(x + 1, y + 1, 1, 1, 'e')
     }
-    for (const [x, y] of [[9, 8], [14, 6], [16, 12], [10, 14]]) p(x, y, 2, 1, 'G')
   })
 
 /** Noel's house: five tiles wide, with a roof that rises above its top row. */
