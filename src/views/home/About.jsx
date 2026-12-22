@@ -14,8 +14,8 @@ function tilt({ currentTarget: card, clientX, clientY, pointerType }) {
   const box = card.getBoundingClientRect()
   const x = (clientX - box.left) / box.width
   const y = (clientY - box.top) / box.height
-  card.style.setProperty('--ry', `${(x - 0.5) * 16}deg`)
-  card.style.setProperty('--rx', `${(0.5 - y) * 12}deg`)
+  card.style.setProperty('--ry', `${(x - 0.5) * 8}deg`)
+  card.style.setProperty('--rx', `${(0.5 - y) * 8}deg`)
   card.style.setProperty('--shine', `${x * 100}% ${y * 100}%`)
 }
 const settle = ({ currentTarget: card }) => ['--rx', '--ry', '--shine'].forEach((name) => card.style.removeProperty(name))
@@ -46,7 +46,7 @@ export default function About() {
             {projects.map(({ id, name }) => (
               <li key={id}>
                 <a href={`#/project-${id}`} aria-label={`${name}, ${party[id].pokemon}`} style={{ '--accent': party[id].accent }}>
-                  <PokeSprite dex={party[id].dex} scale={1} loading="lazy" />
+                  <PokeSprite dex={party[id].dex} scale={2} loading="lazy" />
                   <span>{name}</span>
                 </a>
               </li>
