@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 import { experience } from './experience.js'
+import { party } from './party.js'
 import { projects, STATUSES } from './projects.js'
 import { skillGroups } from './skills.js'
 
@@ -19,4 +20,9 @@ test('project and experience ids are unique', () => {
 test('every skill points at work that exists', () => {
   const ids = [...projects, ...experience].map((item) => item.id)
   for (const { skills } of skillGroups) for (const { usedIn } of skills) for (const id of usedIn) expect(ids).toContain(id)
+})
+
+test('every project has its own Pokémon', () => {
+  expect(Object.keys(party).sort()).toEqual(projects.map((project) => project.id).sort())
+  expect(new Set(Object.values(party).map(({ dex }) => dex)).size).toBe(projects.length)
 })
