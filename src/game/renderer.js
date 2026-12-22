@@ -7,6 +7,7 @@ import { DIRECTIONS, STEPS_PER_TILE } from './world.js'
 
 const VIEW_COLS = 15
 const VIEW_ROWS = 11
+const NIGHT = '#5a6fae'
 const SHADOW = 'rgba(22, 35, 58, 0.28)'
 
 function loadSprites() {
@@ -59,6 +60,12 @@ export function createRenderer(canvas, world) {
   const sprites = loadSprites()
   const ground = [paintGround(map, 0), paintGround(map, 1)]
   const props = buildProps(map, sprites)
+  const lights = map.entities.filter((e) => e.kind === 'house').flatMap(({ x, y }) => [
+    { x: x * TILE + 11, y: y * TILE + 41, w: 14, h: 9, spill: 7 },
+    { x: x * TILE + 55, y: y * TILE + 41, w: 14, h: 9, spill: 7 },
+    { x: x * TILE + 36, y: y * TILE + 44, w: 8, h: 4, spill: 9 },
+  ])
+  const fireflies = Array.from({ length: 26 }, (_, i) => ({ x: 34 + ((i * 97) % ((map.width - 5) * TILE)), y: 36 + ((i * 61) % ((map.height - 5) * TILE)) }))
   const still = window.matchMedia('(prefers-reduced-motion: reduce)')
 
   /** Picks the largest whole-number zoom that still shows enough tiles, in real screen pixels. */
@@ -106,6 +113,26 @@ export function createRenderer(canvas, world) {
       ctx.drawImage(item.image, item.x, item.y - (item.idle ? frame : 0))
       if (item.isPlayer) coverFeet(pose)
     }
+    night(camX, camY, frame)
+  }
+
+  /** Night falls over the finished frame, then the windows shine through it. */
+  function night(camX, camY, frame) {
+    ctx.globalCompositeOperation = 'multiply'
+    ctx.fillStyle = NIGHT
+    ctx.fillRect(camX, camY, canvas.width, canvas.height)
+    ctx.globalCompositeOperation = 'lighter'
+    for (const { x, y, w, h, spill } of lights) {
+      ctx.fillStyle = 'rgba(255, 176, 74, 0.6)'
+      ctx.fillRect(x, y, w, h)
+      ctx.fillStyle = 'rgba(255, 176, 74, 0.09)'
+      for (let i = 1; i <= 3; i++) ctx.fillRect(x - i * 4, y - i * 2, w + i * 8, h + i * spill)
+    }
+    ctx.globalCompositeOperation = 'source-over'
+    ctx.fillStyle = '#e8f79a'
+    fireflies.forEach(({ x, y }, i) => {
+      if ((frame + i) % 3) ctx.fillRect(x + ((frame + i) % 2) * 2, y - frame, 1, 1)
+    })
   }
 
   function coverFeet(pose) {
