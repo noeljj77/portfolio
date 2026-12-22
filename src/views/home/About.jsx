@@ -38,7 +38,6 @@ export default function About() {
               <div><dt>NAME</dt><dd>{profile.name}</dd></div>
               <div><dt>DEGREE</dt><dd>{degree.title}</dd></div>
               <div><dt>SCHOOL</dt><dd>{degree.school}</dd></div>
-              <div><dt>CGPA</dt><dd>{degree.result.replace('CGPA ', '')}</dd></div>
               <div><dt>GITHUB</dt><dd><a href={profile.github}>noeljj77</a></dd></div>
             </dl>
             <div className="portrait-box"><Sprite grid={trainer} scale={4} /></div>
