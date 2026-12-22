@@ -1,0 +1,13 @@
+.textbox {
+  position: absolute; z-index: 2; left: 50%; bottom: 0.75rem; transform: translateX(-50%);
+  width: min(46rem, 100% - 1.5rem); min-height: 6.75rem; padding: 1.1rem 2.5rem 1.1rem 1.4rem;
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem); line-height: 1.2; cursor: pointer;
+}
+/* Unrevealed letters keep their space, so words never jump lines while typing. */
+.unseen { visibility: hidden; }
+.next {
+  position: absolute; right: 1.1rem; bottom: 1rem;
+  border: 8px solid transparent; border-top: 11px solid var(--ink); border-bottom: 0;
+  animation: nudge 0.9s steps(2) infinite;
+}
+@keyframes nudge { to { transform: translateY(6px); } }
