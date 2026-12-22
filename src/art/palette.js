@@ -5,10 +5,20 @@ export const palette = {
   c: '#dbe6d6',
   C: '#9fb3ad',
   d: '#5b6f7a',
-  s: '#e2ad80', // skin
-  S: '#bd8059',
-  h: '#5a382b', // hair
-  H: '#38221f',
+  s: '#b9825a', // skin
+  S: '#93603f',
+  h: '#2b2633', // hair
+  H: '#17131d',
+  j: '#4a4358', // hair shine
+  l: '#8c4b43', // lips
+  D: '#3f485c', // glasses
+  x: '#c3cad3', // watch
+  m: '#7a2a42', // maroon tee
+  M: '#541a2e',
+  v: '#8db4b5', // sweater
+  V: '#5f8a8f',
+  q: '#6d717c', // trousers
+  Q: '#4d515c',
   r: '#d95f4c', // roof red
   R: '#a83f3d',
   y: '#f6cf65', // gold
