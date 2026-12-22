@@ -45,3 +45,6 @@ p, ul { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+.missing { min-height: 100dvh; display: grid; place-content: center; padding: 1rem; }
+.missing h1 { font-size: 1.25rem; margin-bottom: 1rem; }
+.missing a { color: var(--link); }
