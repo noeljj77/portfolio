@@ -1,0 +1,11 @@
+.arcade { padding-block: 5rem; display: grid; grid-template-columns: minmax(0, 30rem) 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; perspective: 1200px; }
+.arcade p { margin-top: 1.1rem; font-size: 1.1875rem; max-width: 30rem; }
+.handheld { background: #28343f; border: 4px solid #05080c; padding: 1.4rem 1.4rem 1rem; box-shadow: inset 6px 6px 0 #3f5160, inset -6px -6px 0 #18212a; transform: rotateX(calc((1 - clamp(0, (var(--p, 1) - 0.1) / 0.6, 1)) * 50deg)); transform-origin: bottom; }
+.handheld-screen { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border: 12px solid #0a1117; }
+.handheld-screen span { position: absolute; inset: 14% 0 auto; text-align: center; font: clamp(1rem, 2.4vw, 1.5rem) var(--head); color: var(--gold); text-shadow: 0 3px 0 #05080c; }
+.handheld .harbour { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+.handheld-keys { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 0.5rem 0.25rem; }
+.cross { width: 54px; height: 54px; margin-right: auto; background: #0a1117; clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%); }
+.round { width: 34px; height: 34px; border-radius: 50%; background: var(--red); border: 4px solid #0a1117; }
+.round:last-child { margin-top: -1.2rem; }
+@media (max-width: 860px) { .arcade { grid-template-columns: minmax(0, 1fr); } }
