@@ -52,6 +52,8 @@
 .project { display: flex; flex-direction: column; gap: 0.75rem; scroll-margin-top: 4rem; padding: 1.5rem; }
 .project h3 { font-size: 1.125rem; }
 .project .meta { margin: 0; }
+.project strong { color: var(--ink); }
+.project p:has(> strong) { color: var(--ink-soft); }
 .status { display: inline-block; background: var(--paper-dim); color: var(--ink); padding: 0 0.6rem; margin-right: 0.5rem; }
 .status::before { content: ''; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.5rem; background: var(--gold); box-shadow: 0 0 0 2px var(--ink); }
 .status:is([data-status='Live'], [data-status='Complete'])::before { background: var(--go); }

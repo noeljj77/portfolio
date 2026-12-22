@@ -48,3 +48,5 @@ p, ul { margin: 0; }
 .missing { min-height: 100dvh; display: grid; place-content: center; padding: 1rem; }
 .missing h1 { font-size: 1.25rem; margin-bottom: 1rem; }
 .missing a { color: var(--link); }
+/* The pixel font has one weight, and browser-made bold smears it. */
+strong { font-weight: 400; }
