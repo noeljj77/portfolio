@@ -4,7 +4,7 @@ const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprite
 // Pokémon newer than that sprite set, drawn in the same style by the Showdown community.
 const NEWER = { 658: 'https://play.pokemonshowdown.com/sprites/gen5ani/greninja.gif' }
 
-/** Animated Pokémon sprite, enlarged by a whole number so its pixels stay square. */
+/** Animated Pokémon sprite, enlarged by a whole number so its pixels stay square. Hidden until loaded, so it never flashes up small. */
 export default function PokeSprite({ dex, name = '', scale = 2, back = false, className = '', ...rest }) {
   const [size, setSize] = useState(null)
   const [missing, setMissing] = useState(false)
@@ -17,6 +17,7 @@ export default function PokeSprite({ dex, name = '', scale = 2, back = false, cl
       alt={name}
       width={size?.width}
       height={size?.height}
+      style={size ? undefined : { visibility: 'hidden' }}
       onLoad={({ currentTarget: { naturalWidth, naturalHeight } }) => setSize({ width: naturalWidth * scale, height: naturalHeight * scale })}
       onError={() => setMissing(true)}
     />
