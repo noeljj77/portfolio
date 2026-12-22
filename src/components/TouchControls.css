@@ -3,9 +3,9 @@
   .touch { display: flex; align-items: center; justify-content: space-between; padding: 1rem max(1.25rem, env(safe-area-inset-right)) max(1.25rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left)); background: var(--deep); }
 }
 .pad { position: relative; width: 156px; height: 156px; touch-action: none; }
-.pad::before, .pad::after { content: ''; position: absolute; background: var(--paper-dim); box-shadow: 0 0 0 4px var(--ink), 0 6px 0 4px var(--ink); }
-.pad::before { inset: 52px 0; }
-.pad::after { inset: 0 52px; box-shadow: 0 0 0 4px var(--ink); clip-path: polygon(-4px -4px, 60px -4px, 60px 52px, 60px 104px, 60px 160px, -4px 160px, -4px 104px, 0 104px, 0 52px, -4px 52px); }
+.pad::before, .pad::after { content: ''; position: absolute; clip-path: polygon(33.4% 0, 66.6% 0, 66.6% 33.4%, 100% 33.4%, 100% 66.6%, 66.6% 66.6%, 66.6% 100%, 33.4% 100%, 33.4% 66.6%, 0 66.6%, 0 33.4%, 33.4% 33.4%); }
+.pad::before { inset: 0; background: var(--ink); }
+.pad::after { inset: 5px; background: var(--paper-dim); clip-path: polygon(32.2% 0, 67.8% 0, 67.8% 32.2%, 100% 32.2%, 100% 67.8%, 67.8% 67.8%, 67.8% 100%, 32.2% 100%, 32.2% 67.8%, 0 67.8%, 0 32.2%, 32.2% 32.2%); }
 .pad i { position: absolute; z-index: 1; border: 9px solid transparent; }
 .pad i:nth-child(1) { left: 69px; top: 10px; border-bottom-color: var(--ink); }
 .pad i:nth-child(2) { left: 69px; bottom: 10px; border-top-color: var(--ink); }
