@@ -1,8 +1,9 @@
 // The night lake behind the hero. Each layer is painted on its own canvas so they can move apart on scroll.
 const SKY = ['#05080f', '#070d17', '#0a1420', '#0d1d2c', '#11283a', '#163649']
-const horizonOf = (h) => Math.round(h * 0.68)
+// Tall screens put the lake lower, which leaves the top half clear for text.
+const horizonOf = (w, h) => Math.round(h * (w > h ? 0.68 : 0.8))
 
-export const moonAt = (w, h) => (w > h ? { x: Math.round(w * 0.72), y: Math.round(h * 0.33), r: Math.round(h * 0.17) } : { x: Math.round(w * 0.62), y: Math.round(h * 0.54), r: Math.round(w * 0.2) })
+export const moonAt = (w, h) => (w > h ? { x: Math.round(w * 0.72), y: Math.round(h * 0.33), r: Math.round(h * 0.17) } : { x: Math.round(w * 0.68), y: Math.round(h * 0.64), r: Math.round(Math.min(w * 0.2, h * 0.1)) })
 
 const hash = (n) => {
   const x = Math.sin(n * 127.1) * 43758.5453
@@ -17,7 +18,7 @@ function disc(p, cx, cy, r, colour) {
 }
 
 export function sky(p, w, h) {
-  const band = Math.ceil(horizonOf(h) / SKY.length) + 1
+  const band = Math.ceil(horizonOf(w, h) / SKY.length) + 1
   SKY.forEach((colour, i) => {
     p(0, i * band, w, band, colour)
     if (i) for (let x = 0; x < w; x += 2) { p(x, i * band - 1, 1, 1, colour); p(x + 1, i * band, 1, 1, SKY[i - 1]) }
@@ -38,7 +39,7 @@ export function sky(p, w, h) {
 }
 
 export function mountains(p, w, h) {
-  const base = horizonOf(h)
+  const base = horizonOf(w, h)
   for (let x = 0; x < w; x++) {
     const far = Math.round(h * 0.13 + Math.sin(x / 31) * h * 0.05 + Math.sin(x / 12 + 2) * h * 0.018 + Math.abs(((x * 0.6) % 26) - 13) * 0.5)
     p(x, base - far, 1, far, '#0f2233')
@@ -56,7 +57,7 @@ export function mountains(p, w, h) {
 }
 
 export function lake(p, w, h, t) {
-  const top = horizonOf(h)
+  const top = horizonOf(w, h)
   const moon = moonAt(w, h)
   p(0, top, w, h - top, '#0c1f2e')
   p(0, top, w, 1, '#2a5168')
