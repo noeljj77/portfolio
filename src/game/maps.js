@@ -7,10 +7,10 @@ TTTTTTTTTTTTTTTTTTTTTTTT
 TTTTTTTTTTTTTTTTTTTTTTTT
 TT....................TT
 TT...HHHHH.....f......TT
-TT.f.HHHHH....~~~~~...TT
+TT.f.HHHHH...~~~~~~~..TT
 TT...HHHHH...~~~~~~~..TT
 TT...HHDHH...~~~~~~~..TT
-TT.f...=..f...~~~~~.f.TT
+TT.f...=..f..~~~~~~~f.TT
 TT.....=..............TT
 TT.================...TT
 TT.================...TT

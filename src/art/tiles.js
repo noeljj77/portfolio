@@ -55,6 +55,18 @@ function corners(p, x, y, open, letter) {
   if (open.s && open.e) p(x + 14, y + 14, 2, 2, letter)
 }
 
+// Grass left showing on each row of a rounded shore corner, from the outside in.
+const SHORE = [7, 5, 3, 2, 2, 1, 1]
+
+function shoreCorners(p, x, y, open) {
+  SHORE.forEach((cut, i) => {
+    for (const [isOpen, row] of [[open.n, y + i], [open.s, y + 15 - i]]) {
+      if (isOpen && open.w) { p(x, row, cut + 2, 1, 'P'); p(x, row, cut, 1, 'g') }
+      if (isOpen && open.e) { p(x + 14 - cut, row, cut + 2, 1, 'P'); p(x + 16 - cut, row, cut, 1, 'g') }
+    }
+  })
+}
+
 function path(p, x, y, col, row, open) {
   p(x, y, 16, 16, 'p')
   const n = noise(row, col)
@@ -76,7 +88,7 @@ function water(p, x, y, col, row, open, frame) {
   if (open.e) { p(x + 14, y, 2, 16, 'P'); p(x + 13, y, 1, 16, 'w') }
   if (open.s) { p(x, y + 14, 16, 2, 'P'); p(x, y + 13, 16, 1, 'w') }
   if (open.n) { p(x, y, 16, 2, 'P'); p(x, y + 2, 16, 3, 'N'); p(x, y + 5, 16, 1, 'B') }
-  corners(p, x, y, open, 'g')
+  shoreCorners(p, x, y, open)
 }
 
 /** Paints a whole map's ground once per animation frame, so each game frame only copies it. */
