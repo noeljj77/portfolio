@@ -66,7 +66,6 @@ function Entry({ project, isCurrent }) {
       <p className="entry-sum">{project.summary}</p>
       <dl>
         <dt>Hardest problem</dt><dd>{project.hardest}</dd>
-        <dt>Why {mon.pokemon}?</dt><dd>{mon.note}</dd>
       </dl>
       <ul className="types" aria-label="Built with">{project.stack.map((tech) => <li key={tech}>{tech}</li>)}</ul>
       <p className="entry-go">
