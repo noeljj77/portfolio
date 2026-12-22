@@ -5,8 +5,8 @@ export const palette = {
   c: '#dbe6d6',
   C: '#9fb3ad',
   d: '#5b6f7a',
-  s: '#f2c9a0', // skin
-  S: '#d09a72',
+  s: '#e2ad80', // skin
+  S: '#bd8059',
   h: '#5a382b', // hair
   H: '#38221f',
   r: '#d95f4c', // roof red
