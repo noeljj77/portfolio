@@ -1,18 +1,24 @@
-.goofy { position: fixed; z-index: 4; right: max(-3.5rem, calc((100vw - 70rem) / 2 - 11rem)); top: 30vh; animation: wander 22s ease-in-out infinite alternate; }
-.goofy[hidden] { display: none; }
-.goofy[data-trick], .goofy:hover { animation-play-state: paused; }
-@keyframes wander { 25% { transform: translate(-14px, 24vh) rotate(-6deg); } 50% { transform: translate(18px, 8vh) rotate(5deg); } 75% { transform: translate(-8px, 42vh) rotate(-4deg); } 100% { transform: translate(10px, 16vh) rotate(6deg); } }
-.goofy button { display: block; min-width: 100px; min-height: 100px; padding: 0; border: 0; background: none; cursor: pointer; }
-.body { display: block; animation: hover 1.6s ease-in-out infinite alternate; filter: drop-shadow(0 14px 0 #05080c80); }
-.goofy button:hover .body { rotate: -8deg; }
-.says { position: absolute; right: 70%; bottom: 92%; width: max-content; max-width: 15rem; padding: 0.7rem 0.95rem; color: var(--ink); font: 1.375rem/1.15 var(--body); }
-[data-trick='mimic'] .body { animation: poof 0.4s steps(5); }
+/* The eyes open for a moment every nine seconds, so most visitors scroll straight past them. */
+.home section:has(> .eyes) { position: relative; }
+.eyes { position: absolute; right: 0; bottom: 0.5rem; width: 48px; height: 48px; padding: 0; display: flex; align-items: center; justify-content: center; gap: 7px; border: 0; background: none; cursor: pointer; }
+.eyes i { width: 11px; height: 7px; background: #ff4b55; clip-path: polygon(0 0, 100% 60%, 80% 100%, 25% 90%); opacity: 0.4; animation: peek 9s steps(12) infinite; }
+.eyes i + i { clip-path: polygon(100% 0, 0 60%, 20% 100%, 75% 90%); }
+@keyframes peek { 0%, 62%, 100% { opacity: 0; } 68%, 78% { opacity: 0.45; } 80% { opacity: 0; } 82%, 94% { opacity: 0.45; } }
+.eyes:is(:hover, :focus-visible) i { animation: none; opacity: 1; }
+.eyes[data-out] i { animation: none; opacity: 0; }
+.goofy { position: fixed; z-index: 4; left: calc(var(--x) - 50px); top: clamp(9rem, calc(var(--y) - 40px), 100vh - 10rem); pointer-events: none; animation: out 2.8s steps(28) both; }
+@keyframes out { 0%, 100% { opacity: 0; } 8%, 92% { opacity: 1; } }
+.ghost { display: block; filter: drop-shadow(0 14px 0 #05080c80); animation: float 0.7s ease-in-out infinite alternate; }
+@keyframes float { to { transform: translateY(-12px); } }
+.says { position: absolute; right: 75%; top: -1rem; width: max-content; max-width: 15rem; padding: 0.7rem 0.95rem; color: var(--ink); font: 1.375rem/1.15 var(--body); }
+[data-trick='mimic'] .ghost { animation: poof 0.4s steps(5); }
 @keyframes poof { from { transform: scale(0.1) rotate(180deg); filter: brightness(3); } }
-[data-trick='boo'] .body { animation: boo 2.6s steps(26); }
-@keyframes boo { 0%, 20% { transform: scale(0.6); } 32%, 70% { transform: translate(-42vw, 4vh) scale(4.2); } 100% { transform: none; } }
+/* Boo rushes to the middle of the screen from wherever the eyes were. */
+[data-trick='boo'] .ghost { animation: boo 2.6s steps(26); }
+@keyframes boo { 0%, 14% { transform: scale(0.3); } 30%, 70% { transform: translate(calc(50vw - var(--x)), calc(50vh - clamp(9rem, calc(var(--y) - 40px), 100vh - 10rem) - 50px)) scale(4.2); } 100% { transform: none; } }
 [data-trick='boo'] .says { visibility: hidden; animation: late 2.8s steps(1); }
 @keyframes late { 0% { visibility: hidden; } 34% { visibility: visible; } }
-[data-trick='lick'] .body { animation: wiggle 0.35s steps(4) 7; }
+[data-trick='lick'] .ghost { animation: wiggle 0.35s steps(4) 7; }
 @keyframes wiggle { 50% { transform: rotate(14deg); } }
 .tongue { position: fixed; z-index: 3; right: 16vw; top: 6vh; width: clamp(110px, 16vw, 210px); height: 110vh; pointer-events: none; border: 5px solid #05080c; border-radius: 110px 110px 0 0; background: linear-gradient(90deg, #f08ba4 0 46%, #c9607c 46% 54%, #f08ba4 54%); transform: translateY(110%); animation: lick 2.6s ease-in-out; }
 @keyframes lick { 0%, 100% { transform: translateY(110%); } 35% { transform: translate(0, 0) rotate(3deg); } 55% { transform: translate(-34vw, 8vh) rotate(-6deg); } 75% { transform: translate(-6vw, 20vh) rotate(4deg); } }
@@ -22,10 +28,8 @@
 .blackout i + i { left: calc(50% + 40px); transform: scaleX(-1); }
 .blackout b { position: absolute; top: 54%; left: calc(50% - 130px); width: 260px; height: 62px; background: repeating-linear-gradient(90deg, #f4f6f6 0 28px, #020306 28px 32px); clip-path: polygon(0 0, 12% 22%, 50% 34%, 88% 22%, 100% 0, 86% 74%, 50% 100%, 14% 74%); }
 @media (max-width: 860px) {
-  .goofy { right: -1.25rem; top: auto; bottom: 1rem; animation: none; }
   .goofy .poke { zoom: 0.6; }
-  .goofy button { min-width: 80px; min-height: 70px; }
-  .says { right: 85%; bottom: 60%; }
-  @keyframes boo { 0%, 20% { transform: scale(0.6); } 32%, 70% { transform: translate(-38vw, -38vh) scale(3.4); } 100% { transform: none; } }
+  .goofy { left: calc(var(--x) - 25px); top: clamp(9rem, calc(var(--y) - 10px), 100vh - 8rem); }
+  @keyframes boo { 0%, 14% { transform: scale(0.3); } 30%, 70% { transform: translate(calc(50vw - var(--x) - 20px), calc(50vh - clamp(9rem, calc(var(--y) - 10px), 100vh - 8rem) - 30px)) scale(3.4); } 100% { transform: none; } }
 }
 @media (prefers-reduced-motion: reduce) { .tongue, .blackout { display: none; } [data-trick='boo'] .says { visibility: visible; } }

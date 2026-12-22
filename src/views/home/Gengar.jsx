@@ -1,70 +1,61 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import PokeSprite from '../../components/PokeSprite.jsx'
 import { party } from '../../data/party.js'
 import './Gengar.css'
 
 const DISGUISES = Object.values(party).filter(({ pokemon }) => pokemon !== 'Gengar')
+/** Each trick has its own hiding place. Playing one moves the eyes on to the next. */
 const TRICKS = [
-  { id: 'mimic', line: (other) => `Gengar? No Gengar here. I'm ${other.pokemon}.` },
-  { id: 'lick', line: () => 'Gengar used Lick! Your screen is slimy now.' },
-  { id: 'boo', line: () => 'BOO! ...Did that work?' },
-  { id: 'dark', line: () => 'Who turned off the lights? (It was Gengar.)' },
+  { id: 'boo', hideout: 'about', line: () => 'BOO! ...Did that work?' },
+  { id: 'lick', hideout: 'skills', line: () => 'Gengar used Lick! Your screen is slimy now.' },
+  { id: 'mimic', hideout: 'experience', line: (other) => `Gengar? No Gengar here. I'm ${other.pokemon}.` },
+  { id: 'dark', hideout: 'contact', line: () => 'Who turned off the lights? (It was Gengar.)' },
 ]
 const TRICK_MS = 2800
 
-/** A Gengar that floats beside the page after the hero, and plays a new trick each time it's poked. */
+/** A hidden Gengar. Only its eyes show, faintly, until someone clicks them. */
 export default function Gengar() {
-  const [awake, setAwake] = useState(false)
   const [count, setCount] = useState(0)
-  const [trick, setTrick] = useState(null)
-  const [hello, setHello] = useState(false)
-  const greeted = useRef(false)
+  const [spot, setSpot] = useState(null)
+  const [hideout, setHideout] = useState(null)
+  const trick = TRICKS[count % TRICKS.length]
   const other = DISGUISES[Math.floor(count / TRICKS.length) % DISGUISES.length]
+  const dex = trick.id === 'mimic' ? other.dex : 94
+  const line = spot ? trick.line(other) : ''
+
+  useEffect(() => setHideout(document.getElementById(trick.hideout)), [trick])
 
   useEffect(() => {
-    let timer
-    const observer = new IntersectionObserver(([entry]) => {
-      setAwake(!entry.isIntersecting)
-      if (entry.isIntersecting || greeted.current) return
-      greeted.current = true
-      setHello(true)
-      timer = setTimeout(() => setHello(false), 4500)
-    }, { rootMargin: '-35% 0px 0px 0px' })
-    observer.observe(document.getElementById('top'))
-    return () => {
-      clearTimeout(timer)
-      observer.disconnect()
-    }
-  }, [])
-
-  useEffect(() => {
-    if (!trick) return
+    if (!spot) return
     const timer = setTimeout(() => {
-      setTrick(null)
+      setSpot(null)
       setCount((n) => n + 1)
     }, TRICK_MS)
     return () => clearTimeout(timer)
-  }, [trick])
+  }, [spot])
 
-  const poke = () => {
-    if (trick) return
-    setHello(false)
-    setTrick(TRICKS[count % TRICKS.length])
+  const wake = ({ currentTarget }) => {
+    if (spot) return
+    const { left, top } = currentTarget.getBoundingClientRect()
+    setSpot({ '--x': `${left}px`, '--y': `${top}px` })
   }
-  const line = trick ? trick.line(other) : hello ? 'Psst. Poke me.' : ''
 
   return (
     <>
-      <div className="goofy" data-trick={trick?.id} hidden={!awake && !trick}>
-        <p className={line ? 'says g3' : 'sr-only'} aria-live="polite">{line}</p>
-        <button type="button" onClick={poke} aria-label="Poke the floating Gengar">
-          <span className="body">
-            <PokeSprite key={trick?.id === 'mimic' ? other.dex : 94} dex={trick?.id === 'mimic' ? other.dex : 94} scale={2} />
-          </span>
-        </button>
-      </div>
-      {trick?.id === 'lick' && <i className="tongue" aria-hidden="true" />}
-      {trick?.id === 'dark' && <div className="blackout" aria-hidden="true"><i /><i /><b /></div>}
+      {hideout && createPortal(
+        <button type="button" className="eyes" onClick={wake} data-out={spot ? '' : undefined} aria-label="Something in the dark"><i /><i /></button>,
+        hideout,
+      )}
+      <p className="sr-only" aria-live="polite">{line}</p>
+      {spot && (
+        <div className="goofy" data-trick={trick.id} style={spot} aria-hidden="true">
+          <p className="says g3">{line}</p>
+          <span className="ghost"><PokeSprite dex={dex} scale={2} /></span>
+        </div>
+      )}
+      {spot && trick.id === 'lick' && <i className="tongue" aria-hidden="true" />}
+      {spot && trick.id === 'dark' && <div className="blackout" aria-hidden="true"><i /><i /><b /></div>}
     </>
   )
 }
