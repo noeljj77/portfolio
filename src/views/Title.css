@@ -17,7 +17,7 @@
   color: var(--gold);
   text-shadow: 0 0.09em 0 #a8662c, 0 0.18em 0 var(--ink), 0.09em 0.09em 0 var(--ink), -0.06em 0 0 var(--ink), 0.06em 0 0 var(--ink), 0 -0.06em 0 var(--ink);
 }
-.title .role { margin-top: 1rem; font-size: clamp(1.125rem, 2.6vw, 1.5rem); text-shadow: 2px 2px 0 var(--ink); }
+.title .role { margin-top: 1rem; font-size: clamp(1.5rem, 3vw, 2rem); text-wrap: balance; text-shadow: 2px 2px 0 var(--ink); }
 .title-menu { width: min(27rem, 100%); padding: 1rem 1.25rem; text-align: left; }
 .title-menu .start { font: 0.75rem/1.5 var(--head); text-align: center; padding: 0.25rem 0 0.75rem; animation: blink 1.6s steps(1) infinite; }
 @keyframes blink { 60% { opacity: 0.25; } }
@@ -27,7 +27,7 @@
   min-height: 44px; padding: 0.7rem 0.25rem 0.5rem 1.75rem; position: relative;
   color: inherit; text-decoration: none; font: 0.875rem/1.5 var(--head);
 }
-.title-menu a small { font: 1.0625rem/1.2 var(--body); color: var(--ink-soft); }
+.title-menu a small { font: 1.3125rem/1.2 var(--body); color: var(--ink-soft); }
 .title-menu a:is(:hover, :focus-visible)::before {
   content: ''; position: absolute; left: 0.4rem; top: 0.95rem;
   border: 7px solid transparent; border-left: 10px solid var(--ink);
