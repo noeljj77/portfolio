@@ -3,7 +3,7 @@
 /* The path ahead is dotted, and fills in behind the walker. */
 .track { position: absolute; left: 1.4rem; top: 0; bottom: 0; width: 8px; background: repeating-linear-gradient(#33474f 0 8px, transparent 8px 20px); }
 .track::before { content: ''; position: absolute; inset: 0; background: var(--gold); transform-origin: top; transform: scaleY(var(--p, 1)); }
-.walker { position: absolute; left: -20px; top: calc(var(--p, 1) * 100% - 30px); width: 48px; height: 60px; }
+.walker { position: absolute; left: -28px; top: calc(var(--p, 1) * 100% - 40px); width: 64px; height: 80px; }
 .walker svg { position: absolute; inset: 0; visibility: hidden; }
 .walker .f2 { transform: scaleX(-1); }
 .trail:not([data-foot]) .f0, .trail[data-foot='0'] .f0, .trail[data-foot='1'] .f1, .trail[data-foot='2'] .f2 { visibility: visible; }

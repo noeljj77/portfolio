@@ -18,9 +18,9 @@ export default function Route() {
       <div className="trail" ref={ref}>
         <div className="track" aria-hidden="true">
           <div className="walker">
-            <Sprite grid={player.down.stand} scale={3} className="f0" />
-            <Sprite grid={player.down.step} scale={3} className="f1" />
-            <Sprite grid={player.down.step} scale={3} className="f2" />
+            <Sprite grid={player.down.stand} scale={4} className="f0" />
+            <Sprite grid={player.down.step} scale={4} className="f1" />
+            <Sprite grid={player.down.step} scale={4} className="f2" />
           </div>
         </div>
         <ol>
