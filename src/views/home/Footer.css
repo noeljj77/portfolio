@@ -1,0 +1,6 @@
+.credits { width: min(70rem, 100% - 2.5rem); margin-inline: auto; padding: 2rem 0 2.5rem; border-top: 2px solid #22313b; display: flex; justify-content: space-between; gap: 2rem 4rem; color: var(--ink-soft); font-size: 0.9375rem; }
+.credits > div { display: grid; gap: 0.5rem; max-width: 42rem; }
+.credits strong { color: var(--ink); }
+.credits-links { display: flex; flex-direction: column; flex: none; }
+.credits-links a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 760px) { .credits { flex-direction: column; } .credits-links { flex-direction: row; flex-wrap: wrap; gap: 0 1.5rem; } }
