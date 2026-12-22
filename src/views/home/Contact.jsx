@@ -1,25 +1,28 @@
 import { useState } from 'react'
 import PokeSprite from '../../components/PokeSprite.jsx'
 import { profile } from '../../data/profile.js'
-import { useReveal } from '../../scroll.js'
 import './Contact.css'
 
 const POKES = [
-  'Snorlax is fast asleep at the end of the page.',
-  'You poked Snorlax. Nothing happened.',
-  'Snorlax rolled over. It dreams of snacks.',
-  "It's not very effective. Try one of the buttons instead.",
+  'Dusclops is guarding the contact menu.',
+  'You poked Dusclops. Your finger went straight through.',
+  'Dusclops used Mean Look! You cannot leave without saying hello.',
+  'Dusclops is out of HP, but it was a ghost already.',
 ]
 
 export default function Contact() {
-  const ref = useReveal()
   const [pokes, setPokes] = useState(0)
+  const health = 1 - pokes / (POKES.length - 1)
   return (
-    <section className="contact-battle" id="contact" tabIndex={-1} ref={ref} aria-labelledby="contact-title">
+    <section className="contact-battle" id="contact" tabIndex={-1} aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
       <div className="arena">
-        <h2 id="contact-title">Get in touch</h2>
-        <button type="button" className="snorlax" onClick={() => setPokes((count) => (count + 1) % POKES.length)} aria-label="Poke Snorlax">
-          <span key={pokes} className={pokes ? 'poked' : undefined}><PokeSprite dex={143} scale={3} loading="lazy" /></span>
+        <div className="hp-box g3" aria-hidden="true">
+          <p>DUSCLOPS</p>
+          <p className="hp"><b>HP</b><span><i style={{ transform: `scaleX(${health})` }} data-low={health < 0.5 || undefined} /></span></p>
+        </div>
+        <button type="button" className="foe" onClick={() => setPokes((count) => (count + 1) % POKES.length)} aria-label="Poke Dusclops">
+          <span key={pokes} className={pokes ? 'poked' : undefined}><PokeSprite dex={356} scale={3} /></span>
         </button>
       </div>
       <div className="battle-box">
@@ -27,11 +30,11 @@ export default function Contact() {
           <p className="battle-line">{profile.contactLine}</p>
           <p className="battle-note" aria-live="polite">{POKES[pokes]}</p>
         </div>
-        <ul>
-          <li><a href={`mailto:${profile.email}`}>Email</a></li>
-          <li><a href={profile.github}>GitHub</a></li>
-          <li><a href={profile.linkedin}>LinkedIn</a></li>
-          <li><a href={profile.resume} download>Résumé</a></li>
+        <ul className="g3">
+          <li><a href={`mailto:${profile.email}`}>EMAIL</a></li>
+          <li><a href={profile.github}>GITHUB</a></li>
+          <li><a href={profile.linkedin}>LINKEDIN</a></li>
+          <li><a href={profile.resume} download>RÉSUMÉ</a></li>
         </ul>
       </div>
       <p className="address"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>

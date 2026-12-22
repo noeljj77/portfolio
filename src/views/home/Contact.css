@@ -1,18 +1,23 @@
 .contact-battle { padding-block: 5rem 4rem; }
-.arena { display: flex; justify-content: space-between; align-items: flex-end; min-height: 16rem; padding-inline: 0 6%; }
-.arena h2 { align-self: center; }
-.snorlax { position: relative; background: none; border: 0; padding: 0 1rem 8px; cursor: pointer; min-height: 225px; min-width: 222px; }
-.snorlax::before { content: ''; position: absolute; left: -10%; right: -10%; bottom: -10px; height: 44px; border-radius: 50%; background: #1b3a35; box-shadow: inset 0 -6px 0 #12282a; }
-.snorlax span { position: relative; display: block; }
+.arena { display: flex; justify-content: space-between; align-items: flex-end; min-height: 17rem; padding-inline: 4% 8%; background: repeating-linear-gradient(#0000 0 14px, #ffffff07 14px 28px); }
+.hp-box { align-self: center; width: min(19rem, 48%); padding: 0.8rem 1.1rem; border-radius: 12px 12px 34px 12px; font: 1.625rem/1.1 var(--body); }
+.hp { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.4rem; padding: 3px 6px; border-radius: 8px; background: #05080c; }
+.hp b { font: 1.25rem/1 var(--body); color: #ffb84a; text-shadow: none; }
+.hp span { flex: 1; height: 9px; background: #3b4a55; border-radius: 3px; overflow: hidden; }
+.hp i { display: block; height: 100%; background: linear-gradient(#8bf5a8 40%, #3fcf6e 40%); transform-origin: left; transition: transform 0.6s steps(12); }
+.hp i[data-low] { background: linear-gradient(#ffd97a 40%, #e8a52c 40%); }
+.foe { position: relative; background: none; border: 0; padding: 0 1rem 8px; cursor: pointer; min-width: 252px; min-height: 218px; }
+.foe::before { content: ''; position: absolute; left: -8%; right: -8%; bottom: -12px; height: 48px; border-radius: 50%; background: #2c5a48; box-shadow: inset 0 0 0 6px #3f7a5f, inset 0 -12px 0 6px #1d4034; }
+.foe span { position: relative; display: block; }
 .poked { animation: poked 0.35s steps(4); }
 @keyframes poked { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
-.battle-box { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 25rem); background: #0f1a22; border: 4px solid #dfe7e6; outline: 4px solid #05080c; }
-.battle-box > div { padding: 1.4rem; }
-.battle-line { font: clamp(0.875rem, 1.7vw, 1.125rem)/1.8 var(--head); }
-.battle-note { margin-top: 0.75rem; color: var(--ink-soft); }
-.battle-box ul { display: grid; grid-template-columns: 1fr 1fr; list-style: none; padding: 0.6rem; border-left: 4px solid #dfe7e6; }
-.home .battle-box a { position: relative; display: flex; align-items: center; min-height: 60px; padding-left: 2.2rem; color: var(--ink); text-decoration: none; font: 0.8125rem var(--head); }
-.battle-box a:is(:hover, :focus-visible) { background: #1d2c37; }
-.battle-box a:is(:hover, :focus-visible)::before { content: ''; position: absolute; left: 0.9rem; border: 7px solid transparent; border-left: 10px solid var(--gold); }
+/* The Emerald battle message box: teal, inside a red and gold frame. */
+.battle-box { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 24rem); background: #1f4a5a; border: 4px solid #05080c; border-radius: 12px; box-shadow: inset 0 0 0 4px #c9573f, inset 0 0 0 7px #f0c069; }
+.battle-box > div { padding: 1.6rem 1.75rem; text-shadow: 2px 2px 0 #0c2630; }
+.battle-line { font: clamp(1.75rem, 3vw, 2.25rem)/1.1 var(--body); }
+.battle-note { margin-top: 0.75rem; font: 1.5rem/1.15 var(--body); color: #cfe3ea; }
+.battle-box ul { display: grid; grid-template-columns: 1fr 1fr; align-content: center; list-style: none; padding: 0.8rem; margin: -4px; }
+.home .battle-box a { position: relative; display: flex; align-items: center; min-height: 58px; padding-left: 2rem; color: var(--ink); text-decoration: none; font: 1.75rem/1 var(--body); }
+.battle-box a:is(:hover, :focus-visible)::before { content: ''; position: absolute; left: 0.7rem; border: 8px solid transparent; border-left: 11px solid #ff7a6b; }
 .address { margin-top: 1.25rem; font-size: 1.125rem; }
-@media (max-width: 760px) { .arena { flex-direction: column; align-items: flex-start; gap: 1.5rem; } .snorlax { align-self: center; } .battle-box { grid-template-columns: minmax(0, 1fr); } .battle-box ul { border-left: 0; border-top: 4px solid #dfe7e6; } }
+@media (max-width: 760px) { .arena { padding-inline: 0; min-height: 13rem; } .foe { min-width: 150px; min-height: 150px; padding-inline: 0.5rem; } .foe .poke { zoom: 0.667; } .battle-box { grid-template-columns: minmax(0, 1fr); } }
