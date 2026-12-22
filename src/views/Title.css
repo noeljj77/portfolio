@@ -1,0 +1,35 @@
+.title {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  align-content: space-between;
+  justify-items: center;
+  gap: 1.5rem;
+  padding: clamp(2rem, 9vh, 6rem) 1rem clamp(1.25rem, 5vh, 3rem);
+  text-align: center;
+}
+.harbour { position: absolute; top: 0; left: 0; image-rendering: pixelated; }
+.title > :not(.harbour) { position: relative; }
+.title h1 {
+  font-size: clamp(1.75rem, 6.4vw, 4rem);
+  line-height: 1.3;
+  color: var(--gold);
+  text-shadow: 0 0.09em 0 #a8662c, 0 0.18em 0 var(--ink), 0.09em 0.09em 0 var(--ink), -0.06em 0 0 var(--ink), 0.06em 0 0 var(--ink), 0 -0.06em 0 var(--ink);
+}
+.title .role { margin-top: 1rem; font-size: clamp(1.125rem, 2.6vw, 1.5rem); text-shadow: 2px 2px 0 var(--ink); }
+.title-menu { width: min(27rem, 100%); padding: 1rem 1.25rem; text-align: left; }
+.title-menu .start { font: 0.75rem/1.5 var(--head); text-align: center; padding: 0.25rem 0 0.75rem; animation: blink 1.6s steps(1) infinite; }
+@keyframes blink { 60% { opacity: 0.25; } }
+.title-menu ul { list-style: none; padding: 0; }
+.title-menu a {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem;
+  min-height: 44px; padding: 0.7rem 0.25rem 0.5rem 1.75rem; position: relative;
+  color: inherit; text-decoration: none; font: 0.875rem/1.5 var(--head);
+}
+.title-menu a small { font: 1.0625rem/1.2 var(--body); color: var(--ink-soft); }
+.title-menu a:is(:hover, :focus-visible)::before {
+  content: ''; position: absolute; left: 0.4rem; top: 0.95rem;
+  border: 7px solid transparent; border-left: 10px solid var(--ink);
+}
+.title-menu .soon { padding: 0.25rem 0.25rem 0.25rem 1.75rem; color: var(--ink-soft); }
