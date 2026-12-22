@@ -1,0 +1,76 @@
+.quick { background: var(--paper); color: var(--ink); min-height: 100dvh; }
+.quick a { color: var(--link); text-underline-offset: 0.15em; }
+.quick a:hover { text-decoration-thickness: 3px; }
+.quick :focus-visible { outline-color: var(--ink); }
+.wrap { width: min(68rem, 100% - 2.5rem); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 3; background: var(--paper); padding: 0.75rem; }
+.skip:focus { top: 1rem; }
+
+.quick-head { background: var(--deep); color: var(--paper); padding-top: clamp(2rem, 6vw, 4rem); }
+.quick-head h1 { font-size: clamp(1.5rem, 4.6vw, 2.75rem); color: var(--gold); text-shadow: 0 0.12em 0 #a8662c; }
+.quick-head p { font-size: 1.625rem; margin-top: 0.75rem; }
+.quick-head :focus-visible { outline-color: var(--gold); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; list-style: none; padding: 0; margin-top: 1.25rem; }
+.quick .button {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0.5rem 1rem;
+  font: 0.75rem/1.4 var(--head); text-decoration: none;
+  color: var(--paper); border: var(--px) solid var(--paper);
+}
+.quick .button.primary { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.quick .button:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.strip { position: relative; height: 176px; overflow: hidden; margin-top: 0.5rem; }
+
+.quick-nav { position: sticky; top: 0; z-index: 2; background: var(--ink); }
+.quick-nav ul { display: flex; flex-wrap: wrap; column-gap: 1.5rem; list-style: none; padding: 0.125rem 0; }
+.quick-nav a { display: flex; align-items: center; min-height: 44px; color: var(--paper); text-decoration: none; }
+.quick-nav a:hover { text-decoration: underline; }
+.quick-nav :focus-visible { outline-color: var(--gold); outline-offset: -4px; }
+
+.quick main { padding-bottom: 4rem; }
+.quick section { padding-top: 3.5rem; scroll-margin-top: 2.5rem; }
+.quick :is(section, article):focus { outline: none; }
+.quick h2 { display: flex; align-items: center; gap: 1rem; font-size: clamp(1.125rem, 2.5vw, 1.5rem); margin-bottom: 1.5rem; }
+.quick h2 svg { flex: none; }
+.quick h3 { font-size: 1rem; }
+.lead { font-size: 1.625rem; max-width: 62ch; }
+.meta { color: var(--ink-soft); margin-top: 0.5rem; }
+.small { font-size: 1.25rem; color: var(--ink-soft); margin-top: 1.5rem; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); gap: 2rem 3rem; }
+.skills h3 { padding-bottom: 0.5rem; border-bottom: var(--px) solid var(--edge); }
+.skills ul { list-style: none; padding: 0.5rem 0 0; }
+.skills li { padding: 0.2rem 0; }
+.used { color: var(--ink-soft); }
+
+.job { max-width: 72ch; scroll-margin-top: 4rem; }
+.job + .job { margin-top: 2.5rem; }
+.bullets { padding-left: 1.5rem; margin-top: 0.75rem; list-style: square; }
+.bullets ::marker { color: var(--edge); }
+.bullets li { padding: 0.2rem 0; }
+
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); gap: 1.5rem; }
+.project { display: flex; flex-direction: column; gap: 0.75rem; scroll-margin-top: 4rem; padding: 1.5rem; }
+.project h3 { font-size: 1.125rem; }
+.project .meta { margin: 0; }
+.status { display: inline-block; background: var(--paper-dim); color: var(--ink); padding: 0 0.6rem; margin-right: 0.5rem; }
+.status::before { content: ''; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.5rem; background: var(--gold); box-shadow: 0 0 0 2px var(--ink); }
+.status:is([data-status='Live'], [data-status='Complete'])::before { background: var(--go); }
+.links { display: flex; gap: 1.5rem; list-style: none; padding: 0; margin-top: auto; }
+.links a, .contact a { display: inline-flex; align-items: center; min-height: 44px; }
+.contact { list-style: none; padding: 0; margin-top: 0.75rem; }
+
+@media (max-width: 700px) {
+  .quick-nav { position: static; }
+  .quick section, .job, .project { scroll-margin-top: 0; }
+}
+@media print {
+  body, .quick, .quick-head { background: #fff; color: #000; }
+  .quick-head { padding: 0; }
+  .quick-head h1, .quick a { color: #000; text-shadow: none; }
+  .quick-nav, .strip, .actions, .skip, .quick h2 svg { display: none; }
+  .quick section { padding-top: 1.25rem; }
+  .quick, .lead { font: 11pt/1.4 Georgia, serif; }
+  .box { border-width: 1px; box-shadow: none; }
+  .project, .job { break-inside: avoid; }
+  .project .links a::after { content: ' (' attr(href) ')'; }
+}
