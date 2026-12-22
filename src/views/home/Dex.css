@@ -96,10 +96,12 @@
   .lens { width: 34px; height: 34px; left: calc(50% - 15px); bottom: 20px; border-width: 3px; }
   .screen { flex-direction: row; font-size: 1.1875rem; border-width: 3px; }
   .screen-top { display: none; }
-  .stand { flex: 1 1 50%; } .mon .poke { zoom: 0.75; } .big-ball { zoom: 0.7; }
+  .stand { flex: 1 1 50%; } .big-ball { zoom: 0.7; }
   .info { flex: 0 0 50%; margin: 4px; padding: 0.6rem 0.65rem; grid-template-columns: 1fr; align-content: center; }
   .info > :nth-child(even) { text-align: left; } .info p > span { display: block; }
   .entries { padding-bottom: 2rem; }
   .entry-card { min-height: 0; padding: 2.5rem 0 3.5rem; scroll-margin-top: 20rem; }
 }
 @media (prefers-reduced-motion: reduce) { .scan { display: none; } }
+@media (min-width: 600px) and (max-width: 1023px) { .device-hold { height: 17.5rem; } }
+@media (max-width: 599px) { .mon .poke { zoom: 0.75; } .info { flex-basis: 46%; min-width: 0; padding: 0.6rem; } .info > :nth-child(2) { display: none; } .plates { gap: 0.2rem; } .plates b { font-size: 0.9375rem; padding: 0.05rem 0.25rem; } }
