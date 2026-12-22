@@ -32,4 +32,3 @@
   content: ''; position: absolute; left: 0.4rem; top: 0.95rem;
   border: 7px solid transparent; border-left: 10px solid var(--ink);
 }
-.title-menu .soon { padding: 0.25rem 0.25rem 0.25rem 1.75rem; color: var(--ink-soft); }

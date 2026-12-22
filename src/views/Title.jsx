@@ -29,8 +29,8 @@ export default function Title() {
         <p className="start" aria-hidden="true">PRESS START</p>
         <ul>
           <li><a href="#/quick">QUICK VIEW <small>Recruiter? Start here</small></a></li>
+          <li><a href="#/play">NEW GAME <small>Early sample of the town</small></a></li>
         </ul>
-        <p className="soon">Adventure mode is being built.</p>
       </nav>
     </main>
   )
