@@ -1,9 +1,9 @@
-// The Pokémon standing in for each project. `dex` is its National Pokédex number.
+// The Pokémon standing in for each project. Sizes and types are the official Pokédex values.
 export const party = {
-  noqueue: { dex: 479, pokemon: 'Rotom', accent: '#ff9a56', note: 'Slips inside televisions, so it looks after the watchlist.' },
-  silhoudex: { dex: 94, pokemon: 'Gengar', accent: '#b79bff', note: 'Hides in shadows. You only get the outline.' },
-  repinspect: { dex: 137, pokemon: 'Porygon', accent: '#ff93b8', note: 'Made entirely of code, so it reads it fluently.' },
-  nodrobe: { dex: 542, pokemon: 'Leavanny', accent: '#c0dc5a', note: 'Sews clothes out of leaves for whoever it meets.' },
-  nodues: { dex: 52, pokemon: 'Meowth', accent: '#f6d272', note: 'Knows Pay Day. Expects you to pay yours.' },
-  nowave: { dex: 648, pokemon: 'Meloetta', accent: '#66e2ba', note: 'Its songs change how everyone nearby feels.' },
+  noqueue: { dex: 491, pokemon: 'Darkrai', kind: 'Pitch-Black', types: ['dark'], height: '1.5 m', weight: '50.5 kg', accent: '#ff8590', note: 'Turns up late at night, just like one more episode.' },
+  silhoudex: { dex: 94, pokemon: 'Gengar', kind: 'Shadow', types: ['ghost', 'poison'], height: '1.5 m', weight: '40.5 kg', accent: '#b79bff', note: 'Hides in shadows. You only get the outline.' },
+  repinspect: { dex: 356, pokemon: 'Dusclops', kind: 'Beckon', types: ['ghost'], height: '1.6 m', weight: '30.6 kg', accent: '#d3cfb8', note: 'Has one big eye, and it reads every line.' },
+  nodrobe: { dex: 658, pokemon: 'Greninja', kind: 'Ninja', types: ['water', 'dark'], height: '1.5 m', weight: '40.0 kg', accent: '#6fd3ee', note: 'Wears its own tongue as a scarf. A bold outfit.' },
+  nodues: { dex: 260, pokemon: 'Swampert', kind: 'Mud Fish', types: ['water', 'ground'], height: '1.5 m', weight: '81.9 kg', accent: '#82b4ff', note: 'Can drag a boulder. Getting friends to pay up is harder.' },
+  nowave: { dex: 392, pokemon: 'Infernape', kind: 'Flame', types: ['fire', 'fighting'], height: '1.2 m', weight: '55.0 kg', accent: '#ffa35c', note: 'Quick and light on its feet.' },
 }
