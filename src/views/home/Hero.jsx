@@ -23,7 +23,7 @@ export default function Hero() {
       <div className="hero-text">
         <h1>Noel John Jacob</h1>
         <p className="hero-role">{profile.role}</p>
-        <p>I build full-stack web apps, and I've written a native Windows app in Rust.</p>
+        <p>I build full-stack web apps.</p>
         <p className="hero-actions">
           <a className="btn main" href="#/projects">View projects</a>
           <a className="btn" href={profile.resume} download>Download résumé</a>
