@@ -4,8 +4,10 @@ import { gridPaths, parseGrid } from './grid.js'
 import { icons } from './icons.js'
 import { palette } from './palette.js'
 import { player } from './player.js'
+import { trainer } from './trainer.js'
 
 const sprites = [
+  ['trainer portrait', trainer, 38, 65],
   ...Object.entries(icons).map(([name, grid]) => [`${name} icon`, grid, 16, 16]),
   ...Object.values(creatures).map(({ name, grid }) => [name, grid, 24, 24]),
   ...Object.entries(player).flatMap(([facing, frames]) =>
