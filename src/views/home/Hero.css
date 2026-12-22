@@ -1,0 +1,27 @@
+.hero { position: relative; height: 100svh; min-height: 38rem; overflow: hidden; }
+.layer { position: absolute; inset: 0 auto auto 0; image-rendering: pixelated; }
+.layer.far { transform: translateY(calc(var(--p, 0) * 32%)); }
+.layer.mid { transform: translateY(calc(var(--p, 0) * 18%)); }
+.layer.near { transform: translateY(calc(var(--p, 0) * 8%)); }
+.poke { image-rendering: pixelated; max-width: none; display: block; }
+/* Rayquaza starts right of the moon and crosses it as the hero scrolls away. */
+.flight { position: absolute; left: 76%; top: 14%; transform: translate(calc(var(--p, 0) * -62vw), calc(var(--p, 0) * 40vh)); }
+.hover { animation: hover 4s ease-in-out infinite alternate; }
+@keyframes hover { to { transform: translateY(-16px); } }
+.watchers { position: absolute; left: 62%; bottom: 30px; display: flex; align-items: flex-end; gap: 0.75rem; }
+.hero-text { position: relative; width: min(70rem, 100% - 2.5rem); margin: 0 auto; padding-top: clamp(7rem, 24vh, 15rem); }
+.hero-text > * { max-width: 27rem; }
+.hero-text .hero-actions { max-width: none; }
+.hero h1 { font-size: clamp(1.875rem, 4.6vw, 3.5rem); line-height: 1.35; max-width: 12em; color: #fff; text-shadow: 0 0.1em 0 var(--red), 0 0.2em 0 #05080c; }
+.hero-role { margin-top: 1.5rem; font-size: 1.3125rem; font-weight: 700; color: var(--gold); }
+.hero-role + p { margin-top: 0.5rem; font-size: 1.125rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.75rem; }
+.hero .btn:not(.main) { background: var(--deep); }
+.scroll-cue { position: absolute; left: 0; right: 0; bottom: 0.4rem; text-align: center; font-size: 0.9375rem; color: var(--ink-soft); opacity: calc(1 - var(--p, 0) * 5); }
+@media (orientation: portrait) { .flight { left: 56%; top: 54%; } }
+@media (max-width: 760px) {
+  .hero { min-height: 50rem; }
+  .hero-text { padding-top: 6rem; }
+  .flight .poke { zoom: 0.667; }
+  .watchers { left: 1.5rem; bottom: 34px; }
+}
