@@ -1,4 +1,4 @@
-import { player } from '../../art/player.js'
+import { trainer } from '../../art/trainer.js'
 import PokeSprite from '../../components/PokeSprite.jsx'
 import Sprite from '../../components/Sprite.jsx'
 import { education } from '../../data/education.js'
@@ -32,20 +32,25 @@ export default function About() {
       </div>
       <div className="card-hold">
         <div className="trainer" onPointerMove={tilt} onPointerLeave={settle}>
-          <p className="trainer-title">Trainer Card</p>
+          <p className="trainer-title"><i className="ball" aria-hidden="true" />TRAINER CARD</p>
           <div className="trainer-main">
             <dl>
-              <div><dt>Name</dt><dd>{profile.name}</dd></div>
-              <div><dt>GitHub</dt><dd><a href={profile.github}>noeljj77</a></dd></div>
-              <div><dt>Degree</dt><dd>{degree.title}</dd></div>
-              <div><dt>School</dt><dd>{degree.school}</dd></div>
+              <div><dt>NAME</dt><dd>{profile.name}</dd></div>
+              <div><dt>DEGREE</dt><dd>{degree.title}</dd></div>
+              <div><dt>SCHOOL</dt><dd>{degree.school}</dd></div>
               <div><dt>CGPA</dt><dd>{degree.result.replace('CGPA ', '')}</dd></div>
+              <div><dt>GITHUB</dt><dd><a href={profile.github}>noeljj77</a></dd></div>
             </dl>
-            <div className="avatar"><Sprite grid={player.down.stand} scale={6} /></div>
+            <div className="portrait-box"><Sprite grid={trainer} scale={4} /></div>
           </div>
           <ul className="trainer-party" aria-label="Project party">
             {projects.map(({ id, name }) => (
-              <li key={id}><a href={`#/project-${id}`} aria-label={`${name}, ${party[id].pokemon}`}><PokeSprite dex={party[id].dex} scale={1} loading="lazy" /></a></li>
+              <li key={id}>
+                <a href={`#/project-${id}`} aria-label={`${name}, ${party[id].pokemon}`} style={{ '--accent': party[id].accent }}>
+                  <PokeSprite dex={party[id].dex} scale={1} loading="lazy" />
+                  <span>{name}</span>
+                </a>
+              </li>
             ))}
           </ul>
         </div>

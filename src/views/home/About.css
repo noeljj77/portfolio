@@ -1,25 +1,36 @@
-.about { padding-block: 7rem; display: grid; grid-template-columns: 1fr minmax(0, 32rem); gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+.about { padding-block: 7rem; display: grid; grid-template-columns: 1fr minmax(0, 39rem); gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }
 .about-text p { margin-top: 1.25rem; font-size: 1.1875rem; max-width: 34rem; }
 .card-hold { perspective: 1200px; }
+/* After the Hoenn Trainer Card: emerald, striped, with a big portrait and the party along the bottom. */
 .trainer {
-  position: relative; padding: 1.4rem; color: #fff; border: 4px solid #05080c;
-  background: radial-gradient(circle at var(--shine, 80% 10%), #ffffff2e, transparent 45%), linear-gradient(115deg, #14425a, #1d2f63 55%, #46245e);
-  box-shadow: 0 0 0 3px #7fa3b5; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.2s ease-out;
+  position: relative; overflow: hidden; color: #fff; font: 1.5rem/1.15 var(--body); text-shadow: 2px 2px 0 #06231f;
+  border: 4px solid #05080c; border-radius: 20px;
+  background: radial-gradient(circle at var(--shine, 85% 0%), #ffffff30, transparent 42%), repeating-linear-gradient(-45deg, #0000 0 16px, #ffffff0b 16px 32px), linear-gradient(160deg, #1d6b56, #124a4b 60%, #123a4c);
+  box-shadow: inset 0 0 0 4px #a5dcc5, inset 0 0 0 7px #0d3b35, 0 18px 50px -20px #2fae88; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.2s ease-out;
 }
-.trainer-title { font: 0.8125rem/1.5 var(--head); padding-bottom: 0.7rem; border-bottom: 3px solid #ffffff40; }
-.trainer-main { display: flex; gap: 1rem; justify-content: space-between; margin-top: 0.9rem; }
-.trainer dl { margin: 0; display: grid; gap: 0.35rem; }
-.trainer dl div { display: grid; grid-template-columns: 4.5rem 1fr; }
-.trainer dt { color: #b9d3e0; }
-.trainer dd { margin: 0; font-weight: 700; }
+.trainer-title { display: flex; align-items: center; gap: 0.7rem; margin: 7px 7px 0; padding: 0.75rem 1.1rem; font: 0.875rem/1.4 var(--head); background: #0b2f2c; border-radius: 12px 12px 0 0; }
+.trainer-main { display: grid; grid-template-columns: 1fr auto; gap: 1.1rem; padding: 1rem 1.4rem 0; }
+.trainer dl { margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.trainer dl div { padding: 0.35rem 0 0.4rem; border-bottom: 2px solid #a5dcc54d; }
+.trainer dt { font-size: 1.1875rem; line-height: 1; color: #ffd978; }
+.trainer dd { margin: 0; }
 .home .trainer a { color: #fff; }
-.avatar { align-self: flex-end; background: #ffffff1f; padding: 0.75rem 0.5rem 0; line-height: 0; }
-.trainer-party { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.4rem; list-style: none; padding: 0; margin-top: 1.1rem; }
-.trainer-party a { display: grid; place-items: center; height: 4.25rem; background: #05080c59; overflow: hidden; }
-.trainer-party a:hover { background: #ffffff33; }
-.trainer-party .poke { flex: none; }
+.portrait-box { display: grid; place-items: end center; padding: 14px 16px 12px; line-height: 0; border: 3px solid #05080c; border-radius: 12px; box-shadow: inset 0 0 0 3px #a5dcc5; background: radial-gradient(ellipse 46% 14px at 50% calc(100% - 20px), #0a3a30 98%, transparent), repeating-linear-gradient(#0000 0 6px, #ffffff0d 6px 12px), #2b7f77; }
+.trainer-party { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 1.1rem 7px 7px; padding: 0.8rem; background: #0b2f2c; border-radius: 0 0 12px 12px; }
+.home .trainer-party a { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); place-items: end center; height: 7.75rem; padding-bottom: 0.3rem; overflow: hidden; text-decoration: none; font-size: 1.125rem; border-radius: 10px; background: color-mix(in srgb, var(--accent) 24%, #0a1f22); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 60%, #0a1f22); }
+.trainer-party a:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--accent) 48%, #0a1f22); }
+.trainer-party a:hover .poke { animation: hop 0.4s steps(4) infinite alternate; }
+@keyframes hop { to { transform: translateY(-6px); } }
 @media (prefers-reduced-motion: no-preference) {
   .card-hold { transform: rotateY(-70deg) translateX(20%); transform-origin: right; transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1); }
   [data-seen] > .card-hold { transform: none; }
 }
-@media (max-width: 860px) { .about { grid-template-columns: minmax(0, 1fr); padding-block: 5rem; } .avatar svg { width: 64px; height: 80px; } .trainer { padding: 1rem; } .trainer-party a { height: 3.25rem; } .trainer-party .poke { zoom: 0.7; } }
+@media (max-width: 1080px) { .about { grid-template-columns: minmax(0, 1fr); padding-block: 5rem; } .card-hold { max-width: 39rem; } }
+@media (max-width: 560px) {
+  .trainer { font-size: 1.375rem; }
+  .trainer-title { font-size: 0.75rem; }
+  .trainer-main { grid-template-columns: 1fr; padding-inline: 1.1rem; }
+  .portrait-box { order: -1; }
+  .portrait-box svg { width: 114px; height: 195px; }
+  .trainer-party { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
