@@ -21,33 +21,45 @@ export default function Dex() {
       <div className="dex-grid">
         <div className="device-hold">
           <div className="device">
-            <div className="device-top" aria-hidden="true">
-              <i className="lens" key={active.id} /><i className="led" /><i className="led" /><i className="led" /><i className="grille" />
-            </div>
-            <div className="screen" aria-hidden="true" style={{ '--n': index }}>
-              <p className="screen-top"><span>POKéDEX</span><span>{index + 1}/{projects.length}</span></p>
-              <div className="stand">
-                <i className="big-ball" />
-                {projects.map((project, i) => (
-                  <div key={project.id} className="mon" data-on={i === index || undefined}>
-                    <PokeSprite dex={party[project.id].dex} scale={2} />
-                  </div>
-                ))}
-                <i className="scan" key={`scan-${active.id}`} />
-              </div>
-              <div className="info g3">
-                <p><span>{number(mon.dex)}</span> <span>{mon.pokemon.toUpperCase()}</span></p>
-                <p>{mon.kind} Pokémon</p>
-                <p className="plates">{mon.types.map((type) => <b key={type} data-type={type}>{type.toUpperCase()}</b>)}</p>
-                <p className="size"><span>HT {mon.height}</span> <span>WT {mon.weight}</span></p>
-              </div>
-            </div>
-            <div className="device-keys">
+            <div className="dpad">
+              <i className="dpad-cross" aria-hidden="true" />
               <button type="button" onClick={() => jumpTo(IDS[index - 1])} disabled={index === 0} aria-label="Previous project"><i className="up" /></button>
               <button type="button" onClick={() => jumpTo(IDS[index + 1])} disabled={index === IDS.length - 1} aria-label="Next project"><i className="down" /></button>
-              <p className="party" aria-hidden="true">{projects.map((project, i) => <i key={project.id} className="ball" data-on={i <= index || undefined} data-now={i === index || undefined} />)}</p>
             </div>
-            <div className="lid" aria-hidden="true"><i className="lens" /><i className="ball" /></div>
+            <div className="case">
+              <div className="bezel">
+                <div className="screen" aria-hidden="true" style={{ '--n': index }}>
+                  <p className="screen-top"><span>POKéDEX</span><span>{index + 1}/{projects.length}</span></p>
+                  <div className="stand">
+                    <i className="big-ball" />
+                    {projects.map((project, i) => (
+                      <div key={project.id} className="mon" data-on={i === index || undefined}>
+                        <PokeSprite dex={party[project.id].dex} scale={2} />
+                      </div>
+                    ))}
+                    <i className="scan" key={`scan-${active.id}`} />
+                  </div>
+                  <div className="info g3">
+                    <p><span>{number(mon.dex)}</span> <span>{mon.pokemon.toUpperCase()}</span></p>
+                    <p>{mon.kind} Pokémon</p>
+                    <p className="plates">{mon.types.map((type) => <b key={type} data-type={type}>{type.toUpperCase()}</b>)}</p>
+                    <p className="size"><span>HT {mon.height}</span> <span>WT {mon.weight}</span></p>
+                  </div>
+                </div>
+                <p className="pills" aria-hidden="true"><i /><i /></p>
+              </div>
+              <div className="side" aria-hidden="true"><i className="led" /><i className="led" /><i className="lens" key={active.id} /></div>
+            </div>
+            <i className="hinge" aria-hidden="true" />
+            <div className="lid" aria-hidden="true">
+              <i />
+              <div>
+                <svg viewBox="0 0 200 200" preserveAspectRatio="none">
+                  <g fill="none" stroke="#8a0a14" strokeWidth="40"><path d="M28 92a72 72 0 0 1 143-6" /><path d="M172 108a72 72 0 0 1-143 6" /></g>
+                  <circle cx="100" cy="100" r="29" fill="#53b567" stroke="#8a0a14" strokeWidth="5" />
+                </svg>
+              </div>
+            </div>
           </div>
         </div>
         <div className="entries">{projects.map((project) => <Entry key={project.id} project={project} isCurrent={project === active} />)}</div>
