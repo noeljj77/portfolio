@@ -15,7 +15,7 @@ function loadSprites() {
   const side = (mirror) => ({ stand: spriteFrom(left.stand, mirror), steps: [spriteFrom(left.step, mirror), spriteFrom(left.stand, mirror)] })
   return {
     player: { down: frames(down, false), up: frames(up, false), left: side(false), right: side(true) },
-    creatures: Object.fromEntries(Object.entries(creatures).map(([id, { grid }]) => [id, spriteFrom(grid)])),
+    creatures: Object.fromEntries(Object.entries(creatures).map(([id, { grid }]) => [id, { left: spriteFrom(grid), right: spriteFrom(grid, true) }])),
     house: house(),
     tree: tree(),
     sign: sign(),
@@ -36,7 +36,7 @@ function buildProps(map, sprites) {
     const foot = (y + h) * TILE
     if (kind === 'house') props.push({ image: sprites.house, x: x * TILE - 2, y: y * TILE - 8, foot })
     if (kind === 'sign' || kind === 'barrier') props.push({ image: sprites[kind], x: x * TILE, y: y * TILE, foot })
-    if (kind === 'creature') props.push({ image: sprites.creatures[entity.creature], x: x * TILE - 4, y: y * TILE - 9, foot, idle: true })
+    if (kind === 'creature') props.push({ facings: sprites.creatures[entity.creature], home: x * TILE, y: y * TILE - 9, foot, idle: true })
   }
   return props
 }
@@ -93,6 +93,13 @@ export function createRenderer(canvas, world) {
 
     const { stand, steps } = sprites.player[player.facing]
     const actor = { image: pose.stepping ? steps[player.foot] : stand, x: pose.x, y: pose.y - 6, foot: pose.y + TILE, isPlayer: true }
+    for (const item of props) {
+      if (!item.facings) continue
+      // Creatures turn to face the player and lean away, so the two never overlap.
+      const toRight = pose.x > item.home
+      item.image = toRight ? item.facings.right : item.facings.left
+      item.x = item.home - (toRight ? 8 : 0)
+    }
     for (const item of [...props, actor].sort((a, b) => a.foot - b.foot)) {
       if (item.isPlayer) shadow(item.x + 2, item.foot - 4, 12)
       if (item.idle) shadow(item.x + 5, item.foot - 3, 14)
