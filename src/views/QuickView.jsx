@@ -53,7 +53,7 @@ export default function QuickView({ target }) {
       </header>
       <nav className="quick-nav" aria-label="Sections">
         <ul className="wrap">
-          <li><a href="#/">Title screen</a></li>
+          <li><a href="#/">Main site</a></li>
           {SECTIONS.map(({ id, title }) => <li key={id}><a href={`#/quick/${id}`}>{title}</a></li>)}
         </ul>
       </nav>
