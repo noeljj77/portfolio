@@ -2,7 +2,7 @@
 .entry[open] { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem 2rem; }
 .entry::backdrop { background: rgb(18 48 74 / 0.75); }
 .portrait { align-self: start; background: #7cc96a; border: 4px solid var(--ink); padding: 0.5rem; line-height: 0; }
-.entry h2 { font-size: 1.25rem; text-transform: uppercase; }
+.entry h2 { font-size: 1.25rem; text-transform: uppercase; outline: none; }
 .entry-note { margin-top: 0.5rem; }
 .entry dl { margin: 1rem 0 0; }
 .entry dt { font: 0.6875rem/1.5 var(--head); color: var(--link); }
