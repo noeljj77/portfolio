@@ -44,7 +44,6 @@ export const house = () =>
         for (let x = inset + 4 + (row % 2) * 5; x < 80 - inset; x += 10) p(x, y, 1, 1, 'R')
       }
     }
-    p(12, 8, 46, 1, 'y')
     p(0, 40, 84, 3, 'k')
     p(1, 40, 82, 2, 'R')
     // Walls
