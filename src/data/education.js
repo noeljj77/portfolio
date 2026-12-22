@@ -8,5 +8,5 @@ export const education = [
 
 export const schooling = {
   school: 'Abu Dhabi Indian School Branch-1',
-  results: ['Class 12 CBSE 87.6% (2021 to 2023)', 'Class 10 CBSE 96.6% (2020 to 2021)'],
+  classes: ['Class 12 CBSE (2021 to 2023)', 'Class 10 CBSE (2020 to 2021)'],
 }

@@ -146,7 +146,7 @@ function Education() {
           <p className="meta">{item.school}<br />{item.dates}</p>
         </article>
       ))}
-      <p className="small">{schooling.school}: {schooling.results.join(', ')}</p>
+      <p className="small">{schooling.school}: {schooling.classes.join(', ')}</p>
     </>
   )
 }

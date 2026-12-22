@@ -41,7 +41,7 @@ export default function Route() {
           ))}
           <li className="minor">
             <h3>{schooling.school}</h3>
-            {schooling.results.map((result) => <p key={result} className="where">{result}</p>)}
+            {schooling.classes.map((item) => <p key={item} className="where">{item}</p>)}
           </li>
         </ol>
       </div>
