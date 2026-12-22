@@ -6,16 +6,16 @@
 @keyframes peek { 0%, 62%, 100% { opacity: 0; } 68%, 78% { opacity: 0.45; } 80% { opacity: 0; } 82%, 94% { opacity: 0.45; } }
 .eyes:is(:hover, :focus-visible) i { animation: none; opacity: 1; }
 .eyes[data-out] i { animation: none; opacity: 0; }
-.goofy { position: fixed; z-index: 4; left: calc(var(--x) - 50px); top: clamp(9rem, calc(var(--y) - 40px), 100vh - 10rem); pointer-events: none; animation: out 2.8s steps(28) both; }
+.goofy { position: fixed; z-index: 4; --left: min(var(--x) - 50px, 100vw - 160px); --top: clamp(9rem, var(--y) - 40px, 100vh - 10rem); --big: 4.2; left: var(--left); top: var(--top); pointer-events: none; animation: out 2.8s steps(28) both; }
 @keyframes out { 0%, 100% { opacity: 0; } 8%, 92% { opacity: 1; } }
 .ghost { display: block; filter: drop-shadow(0 14px 0 #05080c80); animation: float 0.7s ease-in-out infinite alternate; }
 @keyframes float { to { transform: translateY(-12px); } }
-.says { position: absolute; right: 75%; top: -1rem; width: max-content; max-width: 15rem; padding: 0.7rem 0.95rem; color: var(--ink); font: 1.375rem/1.15 var(--body); }
+.says { position: absolute; right: 75%; top: -1rem; width: max-content; max-width: min(15rem, 55vw); padding: 0.7rem 0.95rem; color: var(--ink); font: 1.375rem/1.15 var(--body); }
 [data-trick='mimic'] .ghost { animation: poof 0.4s steps(5); }
 @keyframes poof { from { transform: scale(0.1) rotate(180deg); filter: brightness(3); } }
 /* Boo rushes to the middle of the screen from wherever the eyes were. */
 [data-trick='boo'] .ghost { animation: boo 2.6s steps(26); }
-@keyframes boo { 0%, 14% { transform: scale(0.3); } 30%, 70% { transform: translate(calc(50vw - var(--x)), calc(50vh - clamp(9rem, calc(var(--y) - 40px), 100vh - 10rem) - 50px)) scale(4.2); } 100% { transform: none; } }
+@keyframes boo { 0%, 14% { transform: scale(0.3); } 30%, 70% { transform: translate(calc(50vw - var(--left) - 74px), calc(50vh - var(--top) - 63px)) scale(var(--big)); } 100% { transform: none; } }
 [data-trick='boo'] .says { visibility: hidden; animation: late 2.8s steps(1); }
 @keyframes late { 0% { visibility: hidden; } 34% { visibility: visible; } }
 [data-trick='lick'] .ghost { animation: wiggle 0.35s steps(4) 7; }
@@ -27,9 +27,5 @@
 .blackout i { position: absolute; top: 36%; left: calc(50% - 150px); width: 110px; height: 56px; background: #ff4b55; clip-path: polygon(0 0, 100% 70%, 78% 100%, 30% 92%); }
 .blackout i + i { left: calc(50% + 40px); transform: scaleX(-1); }
 .blackout b { position: absolute; top: 54%; left: calc(50% - 130px); width: 260px; height: 62px; background: repeating-linear-gradient(90deg, #f4f6f6 0 28px, #020306 28px 32px); clip-path: polygon(0 0, 12% 22%, 50% 34%, 88% 22%, 100% 0, 86% 74%, 50% 100%, 14% 74%); }
-@media (max-width: 860px) {
-  .goofy .poke { zoom: 0.6; }
-  .goofy { left: calc(var(--x) - 25px); top: clamp(9rem, calc(var(--y) - 10px), 100vh - 8rem); }
-  @keyframes boo { 0%, 14% { transform: scale(0.3); } 30%, 70% { transform: translate(calc(50vw - var(--x) - 20px), calc(50vh - clamp(9rem, calc(var(--y) - 10px), 100vh - 8rem) - 30px)) scale(3.4); } 100% { transform: none; } }
-}
+@media (max-width: 860px) { .goofy { --big: 2.2; } }
 @media (prefers-reduced-motion: reduce) { .tongue, .blackout { display: none; } [data-trick='boo'] .says { visibility: visible; } }
