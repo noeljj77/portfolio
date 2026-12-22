@@ -1,0 +1,20 @@
+.route { padding-block: 4rem; }
+.trail { position: relative; margin-top: 2.5rem; padding-left: 6.5rem; }
+/* The path ahead is dotted, and fills in behind the walker. */
+.track { position: absolute; left: 1.4rem; top: 0; bottom: 0; width: 8px; background: repeating-linear-gradient(#33474f 0 8px, transparent 8px 20px); }
+.track::before { content: ''; position: absolute; inset: 0; background: var(--gold); transform-origin: top; transform: scaleY(var(--p, 1)); }
+.walker { position: absolute; left: -20px; top: calc(var(--p, 1) * 100% - 30px); width: 48px; height: 60px; }
+.walker svg { position: absolute; inset: 0; visibility: hidden; }
+.walker .f2 { transform: scaleX(-1); }
+.trail:not([data-foot]) .f0, .trail[data-foot='0'] .f0, .trail[data-foot='1'] .f1, .trail[data-foot='2'] .f2 { visibility: visible; }
+.trail ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 4.5rem; }
+.trail ol > li { position: relative; max-width: 44rem; scroll-margin-top: 6rem; }
+.trail ol > li::before { content: ''; position: absolute; left: -5.65rem; top: 0.3rem; width: 20px; height: 20px; background: var(--deep); border: 5px solid var(--gold); }
+.when { color: var(--gold); font-weight: 700; }
+.route h3 { font-size: clamp(1rem, 2vw, 1.25rem); margin-top: 0.35rem; }
+.where { color: var(--ink-soft); margin-top: 0.35rem; }
+.trail li ul { margin-top: 0.9rem; padding-left: 1.2rem; list-style: square; }
+.trail li ul ::marker { color: var(--gold); }
+.trail li ul li { padding: 0.2rem 0; }
+.route .minor h3 { font: 700 1.0625rem/1.5 var(--text); }
+@media (max-width: 600px) { .trail { padding-left: 3.75rem; } .track { left: 0.8rem; } .trail ol > li::before { left: -3.4rem; } }
