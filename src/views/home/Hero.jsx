@@ -13,7 +13,7 @@ export default function Hero() {
     <section className="hero" id="top" tabIndex={-1} ref={ref} aria-label="Introduction">
       <SceneLayer paint={sky} className="far" />
       <SceneLayer paint={mountains} className="mid" />
-      <div className="flight"><PokeSprite dex={384} shiny scale={3} className="hover" /></div>
+      <div className="flight"><PokeSprite dex={491} scale={3} className="hover" /></div>
       <SceneLayer paint={lake} fps={6} className="near" />
       <SceneLayer paint={shore} />
       <div className="watchers" aria-hidden="true">
