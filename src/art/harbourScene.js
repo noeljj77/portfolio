@@ -1,5 +1,5 @@
-// The title screen's animated harbour at dawn, drawn at low resolution and scaled up.
-const SKY = ['#12304a', '#174059', '#1f5a6c', '#327c80', '#5fa394', '#a3c9a2', '#e6e3ac']
+// The title screen's animated harbour at night, drawn at low resolution and scaled up.
+const SKY = ['#0a1117', '#0c1822', '#0f2130', '#122b3e', '#16374d', '#1b445c', '#22526b']
 const STARS = [[12, 9], [41, 22], [73, 6], [98, 17], [131, 11], [160, 25], [188, 7], [221, 19], [260, 10], [301, 23], [340, 8]]
 
 function drawSky(p, w, horizon) {
@@ -16,8 +16,8 @@ function drawSky(p, w, horizon) {
 }
 
 function drawTown(p, right, base, t) {
-  const wall = '#173247'
-  const roof = '#0f2437'
+  const wall = '#0c1a26'
+  const roof = '#060d14'
   const lit = '#f6cf65'
   // Signal tower
   const tx = right - 26
@@ -39,7 +39,7 @@ function drawTown(p, right, base, t) {
 }
 
 function drawDredger(p, x, y) {
-  const hull = '#0f2437'
+  const hull = '#060d14'
   p(x, y, 58, 5, hull)
   p(x + 2, y + 5, 54, 3, '#b4503f')
   p(x + 4, y + 8, 50, 1, hull)
@@ -63,25 +63,25 @@ export function drawHarbour(ctx, w, h, t) {
   const horizon = Math.round(h * 0.7)
   drawSky(p, w, horizon)
   STARS.forEach(([x, y], i) => {
-    if (x < w && y < horizon * 0.4) p(x, y, 1, 1, (t + i * 7) % 40 < 5 ? '#5fa394' : '#e6e3ac')
+    if (x < w && y < horizon * 0.4) p(x, y, 1, 1, (t + i * 7) % 40 < 5 ? '#22526b' : '#e6e3ac')
   })
 
-  const sun = Math.round(w * 0.34)
+  const moon = Math.round(w * 0.34)
   for (let y = 0; y < 13; y++) {
     const half = Math.round(Math.sqrt(169 - y * y))
-    p(sun - half, horizon - y - 1, half * 2, 1, '#fbf3c4')
+    p(moon - half, horizon - y - 1, half * 2, 1, '#e9ecd8')
   }
 
-  p(0, horizon, w, h - horizon, '#1f6075')
-  p(0, horizon, w, 1, '#a3c9a2')
+  p(0, horizon, w, h - horizon, '#0e2a3b')
+  p(0, horizon, w, 1, '#3d7088')
   for (let y = horizon + 3, row = 0; y < h; y += 4, row++) {
     const drift = Math.floor(t / 3) * (row % 2 ? 1 : -1)
     for (let x = -20; x < w + 20; x += 23 + row * 2) {
       const px = ((((x + drift + row * 9) % (w + 20)) + w + 20) % (w + 20)) - 10
-      p(px, y, 5 + (row % 3) * 2, 1, row % 2 ? '#2b7787' : '#174d62')
+      p(px, y, 5 + (row % 3) * 2, 1, row % 2 ? '#1c475c' : '#143649')
     }
     const glint = Math.max(2, 20 - row * 2) + ((t + row) % 6 < 3 ? 2 : 0)
-    p(sun - glint / 2, y - 1, glint, 1, '#e6e3ac')
+    p(moon - glint / 2, y - 1, glint, 1, '#b9c6bb')
   }
 
   drawTown(p, w - 4, horizon + 2, t)
