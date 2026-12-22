@@ -1,7 +1,7 @@
 .entry { width: min(54rem, 100% - 1.5rem); max-height: calc(100dvh - 1.5rem); overflow: auto; font: 1.4375rem/1.25 var(--body); padding: 1.5rem; }
 .entry[open] { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem 2rem; }
 .entry::backdrop { background: rgb(18 48 74 / 0.75); }
-.portrait { align-self: start; background: #7cc96a; border: 4px solid var(--ink); padding: 0.5rem; line-height: 0; }
+.portrait { align-self: start; background: #24523f; border: 4px solid var(--ink); padding: 0.5rem; line-height: 0; }
 .entry h2 { font-size: 1.25rem; text-transform: uppercase; outline: none; }
 .entry-note { margin-top: 0.5rem; }
 .entry dl { margin: 1rem 0 0; }
@@ -9,6 +9,6 @@
 .entry dd { margin: 0 0 0.75rem; }
 .entry-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 1rem; }
 .entry-links a { color: var(--link); display: inline-flex; align-items: center; min-height: 44px; }
-.entry-links button { min-height: 44px; padding: 0 1rem; margin-left: auto; font: 0.75rem var(--head); color: var(--ink); background: var(--gold); border: 4px solid var(--ink); cursor: pointer; }
+.entry-links button { min-height: 44px; padding: 0 1rem; margin-left: auto; font: 0.75rem var(--head); color: var(--dark); background: var(--gold); border: 4px solid var(--ink); cursor: pointer; }
 .entry :focus-visible { outline-color: var(--link); }
 @media (max-width: 640px) { .entry[open] { grid-template-columns: 1fr; } .portrait { justify-self: center; } .portrait svg { width: 96px; height: 96px; } }

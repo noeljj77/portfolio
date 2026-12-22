@@ -13,11 +13,11 @@
 .pad i:nth-child(4) { top: 69px; right: 10px; border-left-color: var(--ink); }
 .buttons { display: flex; gap: 1rem; }
 .buttons button {
-  width: 64px; height: 64px; font: 1rem var(--head); color: var(--ink); background: var(--gold);
-  border: 4px solid var(--ink); box-shadow: 0 6px 0 var(--ink); touch-action: none;
+  width: 64px; height: 64px; font: 1rem var(--head); color: var(--dark); background: var(--gold);
+  border: 4px solid var(--ink); box-shadow: 0 6px 0 #4a5c68; touch-action: none;
 }
-.buttons button:first-child { background: var(--paper-dim); margin-top: 1.75rem; }
-.buttons button:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+.buttons button:first-child { background: var(--paper-dim); color: var(--ink); margin-top: 1.75rem; }
+.buttons button:active { transform: translateY(4px); box-shadow: 0 2px 0 #4a5c68; }
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
   .touch { position: absolute; inset: auto 0 0; background: none; pointer-events: none; }
   .touch > * { pointer-events: auto; opacity: 0.85; }

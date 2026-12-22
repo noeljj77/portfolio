@@ -1,4 +1,4 @@
-.quick { background: var(--paper); color: var(--ink); min-height: 100dvh; }
+.quick { background: var(--deep); color: var(--ink); min-height: 100dvh; }
 .quick a { color: var(--link); text-underline-offset: 0.15em; }
 .quick a:hover { text-decoration-thickness: 3px; }
 .quick :focus-visible { outline-color: var(--ink); }
@@ -6,7 +6,7 @@
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 3; background: var(--paper); padding: 0.75rem; }
 .skip:focus { top: 1rem; }
 
-.quick-head { background: var(--deep); color: var(--paper); padding-top: clamp(2rem, 6vw, 4rem); }
+.quick-head { background: var(--deep); color: var(--ink); padding-top: clamp(2rem, 6vw, 4rem); }
 .quick-head h1 { font-size: clamp(1.5rem, 4.6vw, 2.75rem); color: var(--gold); text-shadow: 0 0.12em 0 #a8662c; }
 .quick-head p { font-size: 1.625rem; margin-top: 0.75rem; }
 .quick-head :focus-visible { outline-color: var(--gold); }
@@ -14,15 +14,15 @@
 .quick .button {
   display: inline-flex; align-items: center; min-height: 48px; padding: 0.5rem 1rem;
   font: 0.75rem/1.4 var(--head); text-decoration: none;
-  color: var(--paper); border: var(--px) solid var(--paper);
+  color: var(--ink); border: var(--px) solid var(--ink);
 }
-.quick .button.primary { background: var(--gold); border-color: var(--gold); color: var(--ink); }
-.quick .button:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.quick .button.primary { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+.quick .button:hover { background: var(--ink); border-color: var(--ink); color: var(--dark); }
 .strip { position: relative; height: 176px; overflow: hidden; margin-top: 0.5rem; }
 
-.quick-nav { position: sticky; top: 0; z-index: 2; background: var(--ink); }
+.quick-nav { position: sticky; top: 0; z-index: 2; background: var(--paper); }
 .quick-nav ul { display: flex; flex-wrap: wrap; column-gap: 1.5rem; list-style: none; padding: 0.125rem 0; }
-.quick-nav a { display: flex; align-items: center; min-height: 44px; color: var(--paper); text-decoration: none; }
+.quick-nav a { display: flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; }
 .quick-nav a:hover { text-decoration: underline; }
 .quick-nav :focus-visible { outline-color: var(--gold); outline-offset: -4px; }
 
@@ -66,7 +66,8 @@
   .quick section, .job, .project { scroll-margin-top: 0; }
 }
 @media print {
-  body, .quick, .quick-head { background: #fff; color: #000; }
+  .quick { --ink: #000; --ink-soft: #333; --paper: #fff; --paper-dim: #eee; --deep: #fff; --link: #000; }
+  body { background: #fff; }
   .quick-head { padding: 0; }
   .quick-head h1, .quick a { color: #000; text-shadow: none; }
   .quick-nav, .strip, .actions, .skip, .quick h2 svg { display: none; }

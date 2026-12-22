@@ -1,21 +1,25 @@
 @import '@fontsource/press-start-2p/latin-400.css';
 @import '@fontsource/vt323/latin-400.css';
+@import '@fontsource/atkinson-hyperlegible/latin-400.css';
+@import '@fontsource/atkinson-hyperlegible/latin-700.css';
 
 :root {
-  --deep: #12304a;
-  --sea: #1f6075;
-  --paper: #f3f7ee;
-  --paper-dim: #dbe6d6;
-  --ink: #16233a;
-  --ink-soft: #41516a;
-  --edge: #2f8f83;
-  --link: #0b5c74;
+  --deep: #0a1117; /* page */
+  --paper: #111c24; /* raised surfaces */
+  --paper-dim: #1f2f3a;
+  --ink: #eaf0f1; /* text */
+  --ink-soft: #a6b7c0;
+  --dark: #0a1117; /* text on bright buttons */
+  --edge: #3a8f86;
+  --link: #86d9ff;
   --gold: #f6cf65;
+  --red: #c92f35;
   --go: #3ddc84;
   --px: 4px;
   --head: 'Press Start 2P', monospace;
   --body: 'VT323', ui-monospace, monospace;
-  color-scheme: light;
+  --text: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -24,7 +28,7 @@ body {
   margin: 0;
   min-height: 100dvh;
   background: var(--deep);
-  color: var(--paper);
+  color: var(--ink);
   font: 400 1.4375rem/1.3 var(--body);
 }
 h1, h2, h3 { font-family: var(--head); font-weight: 400; line-height: 1.5; margin: 0; }
