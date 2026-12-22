@@ -3,7 +3,6 @@ export const education = [
     title: 'B.Tech, Computer Science and Engineering',
     school: 'Vellore Institute of Technology',
     dates: 'July 2023 to present',
-    result: 'CGPA 8.71',
   },
 ]
 
