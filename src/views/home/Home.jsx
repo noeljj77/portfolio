@@ -6,6 +6,7 @@ import Arcade from './Arcade.jsx'
 import Contact from './Contact.jsx'
 import Dex from './Dex.jsx'
 import Footer from './Footer.jsx'
+import Gengar from './Gengar.jsx'
 import Hero from './Hero.jsx'
 import Route from './Route.jsx'
 import Skills from './Skills.jsx'
@@ -63,6 +64,7 @@ export default function Home({ target }) {
         <Arcade />
         <Contact />
       </main>
+      <Gengar />
       <Footer />
     </div>
   )
