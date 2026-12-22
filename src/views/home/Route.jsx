@@ -36,7 +36,7 @@ export default function Route() {
             <li key={item.title}>
               <p className="when">{item.dates}</p>
               <h3>{item.title}</h3>
-              <p className="where">{item.school}, {item.result}</p>
+              <p className="where">{item.school}</p>
             </li>
           ))}
           <li className="minor">
