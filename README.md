@@ -10,7 +10,7 @@ There's more hidden in here than it looks. Try poking things.
 
 ## The town
 
-Port Main is an early sample, and I'm still building it.
+My six projects live in Port Main as Pokémon. Walk up to one and talk to it to open its entry. Can you find all six?
 
 | | Keyboard | Touch |
 |---|---|---|
@@ -50,6 +50,6 @@ All the text about me lives in `src/data/`, and every page reads from it:
 
 ## Credits
 
-The lake, the town and its characters are original pixel art.
+The lake, the town and my character are original pixel art.
 
 Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc., who own the sprites. They load from [PokéAPI](https://pokeapi.co/), and the animated Greninja comes from the [Pokémon Showdown](https://pokemonshowdown.com/credits) sprite artists. This is a personal, non-commercial fan project, not affiliated with or endorsed by Nintendo, Creatures Inc., GAME FREAK inc. or The Pokémon Company.

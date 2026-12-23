@@ -12,7 +12,7 @@ export default function Arcade() {
       </div>
       <div>
         <h2 id="play-title">There's a game in here too</h2>
-        <p>Port Main is a small town you can walk around. It's an early sample, with more to come.</p>
+        <p>Port Main is a small town you can walk around. Six Pokémon live there, one for each of my projects.</p>
         <p><a className="btn main" href="#/game">Start the game</a></p>
       </div>
     </section>

@@ -28,7 +28,7 @@ export default function Title() {
       <nav className="title-menu box" aria-label="Main menu" onKeyDown={moveFocus}>
         <p className="start" aria-hidden="true">PRESS START</p>
         <ul>
-          <li><a href="#/play">NEW GAME <small>Early sample of the town</small></a></li>
+          <li><a href="#/play">NEW GAME <small>Find all six Pokémon</small></a></li>
           <li><a href="#/quick">QUICK VIEW <small>Recruiter? Start here</small></a></li>
           <li><a href="#/">BACK TO SITE</a></li>
         </ul>
