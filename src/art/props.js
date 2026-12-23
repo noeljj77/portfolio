@@ -87,13 +87,3 @@ export const sign = () =>
     p(4, 6, 6, 1, 'N')
     p(2, 9, 12, 1, 'N')
   })
-
-/** Striped barrier for roads that aren't open yet. */
-export const barrier = () =>
-  draw(16, 16, (p) => {
-    p(2, 5, 3, 11, 'k')
-    p(11, 5, 3, 11, 'k')
-    p(0, 3, 16, 7, 'k')
-    p(0, 4, 16, 5, 'y')
-    for (let x = 0; x < 16; x += 8) for (let i = 0; i < 5; i++) p(x + 4 - i, 4 + i, 3, 1, 'k')
-  })
