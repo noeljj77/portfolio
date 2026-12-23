@@ -11,8 +11,8 @@ export const palette = {
   H: '#17131d',
   j: '#4a4358', // hair shine
   l: '#8c4b43', // lips
-  D: '#3f485c', // glasses
-  x: '#c3cad3', // watch
+  D: '#3f485c', // portrait glasses
+  x: '#c3cad3', // watch, glasses
   m: '#7a2a42', // maroon tee
   M: '#541a2e',
   v: '#8db4b5', // sweater
