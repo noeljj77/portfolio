@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest'
+import { projects } from '../data/projects.js'
 import { maps } from './maps.js'
 import { createWorld, DIRECTIONS, facingEntity, reachableTiles, STEPS_PER_TILE, stepWorld } from './world.js'
 
@@ -18,10 +19,24 @@ describe.each(Object.entries(maps))('%s map', (_, map) => {
 
   test('everything with something to say can be reached', () => {
     const reachable = reachableTiles(map)
-    for (const { id, x, y } of map.entities.filter((e) => !e.passive)) {
-      const beside = Object.values(DIRECTIONS).some((d) => reachable.has(`${x + d.x},${y + d.y}`))
+    for (const { id, x, y, w = 1 } of map.entities.filter((e) => !e.passive)) {
+      const beside = Object.values(DIRECTIONS).some((d) => reachable.has(`${x + d.x},${y + d.y}`) || reachable.has(`${x + w - 1 + d.x},${y + d.y}`))
       expect(beside, id).toBe(true)
     }
+  })
+})
+
+describe('Port Main', () => {
+  test('every project has its Pokémon in town', () => {
+    const opens = maps.port.entities.filter((e) => e.kind === 'pokemon' && e.opens).map((e) => e.opens)
+    expect(opens.sort()).toEqual(projects.map(({ id }) => id).sort())
+  })
+
+  test('Snorlax blocks the whole south road', () => {
+    const reachable = reachableTiles(maps.port)
+    expect(reachable.has('8,16')).toBe(true)
+    expect(reachable.has('8,18')).toBe(false)
+    expect(reachable.has('9,18')).toBe(false)
   })
 })
 
