@@ -9,7 +9,7 @@ export const DIRECTIONS = {
 }
 
 export function createWorld(map) {
-  return { map, player: { ...map.spawn, step: 0, turn: 0, foot: 0, moving: false, walking: false } }
+  return { map, found: new Set(), player: { ...map.spawn, step: 0, turn: 0, foot: 0, moving: false, walking: false } }
 }
 
 /** Advances the world by one fixed step. `direction` is the held direction, if any. */
