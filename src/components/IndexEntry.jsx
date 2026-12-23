@@ -1,41 +1,39 @@
-import { useEffect, useRef } from 'react'
-import { creatures } from '../art/creatures.js'
+import { party } from '../data/party.js'
 import { projects } from '../data/projects.js'
-import Sprite from './Sprite.jsx'
+import Dialog from './Dialog.jsx'
+import PokeSprite from './PokeSprite.jsx'
 import './IndexEntry.css'
 
-/** Repo Index entry for one project and the creature that stands for it. */
+/** Pokédex entry for one project and the Pokémon that stands for it. */
 export default function IndexEntry({ id, onClose }) {
-  const ref = useRef(null)
-  const titleRef = useRef(null)
   const project = projects.find((item) => item.id === id)
-  const creature = creatures[id]
-
-  // A native modal dialog traps focus and closes on Esc.
-  // Focus starts on the title, so small screens open at the top.
-  useEffect(() => {
-    ref.current.showModal()
-    titleRef.current.focus()
-  }, [])
+  const mon = party[id]
 
   return (
-    <dialog ref={ref} className="entry box" aria-labelledby="entry-title" onClose={onClose}>
-      <div className="portrait"><Sprite grid={creature.grid} scale={6} /></div>
-      <div>
-        <h2 id="entry-title" ref={titleRef} tabIndex={-1}>{creature.name}</h2>
-        <p className="entry-note">{creature.note}</p>
-        <dl>
-          <dt>Project</dt><dd>{project.name}, {project.role.toLowerCase()}</dd>
-          <dt>Status</dt><dd>{project.status}</dd>
-          <dt>Type</dt><dd>{project.stack.join(' / ')}</dd>
-          <dt>What it does</dt><dd>{project.summary}</dd>
-          <dt>Hardest problem</dt><dd>{project.hardest}</dd>
-        </dl>
-        <p className="entry-links">
-          {project.links.map(({ label, url }) => <a key={url} href={url} target="_blank" rel="noreferrer">{label}</a>)}
-          <button type="button" onClick={() => ref.current.close()}>Close</button>
-        </p>
+    <Dialog className="entry" label={`${project.name}, ${mon.pokemon}`} onClose={onClose}>
+      <p className="entry-top"><span>POKéDEX</span><span>{projects.indexOf(project) + 1}/{projects.length}</span></p>
+      <div className="entry-body" style={{ '--accent': mon.accent }}>
+        <div className="entry-side">
+          <div className="portrait"><PokeSprite dex={mon.dex} scale={2} /></div>
+          <div className="entry-data g3">
+            <p>No. {String(mon.dex).padStart(3, '0')} {mon.pokemon.toUpperCase()}</p>
+            <p>{mon.kind} Pokémon</p>
+            <p className="plates">{mon.types.map((type) => <b key={type} data-type={type}>{type.toUpperCase()}</b>)}</p>
+          </div>
+        </div>
+        <div>
+          <h2>{project.name}</h2>
+          <p className="entry-note">{project.status}, {project.role.toLowerCase()}</p>
+          <p>{project.summary}</p>
+          <dl>
+            <dt>Hardest problem</dt><dd>{project.hardest}</dd>
+            <dt>Built with</dt><dd>{project.stack.join(', ')}</dd>
+          </dl>
+          <p className="entry-links">
+            {project.links.map(({ label, url }) => <a key={url} href={url} target="_blank" rel="noreferrer" aria-label={`${label}: ${project.name}`}>{label}</a>)}
+          </p>
+        </div>
       </div>
-    </dialog>
+    </Dialog>
   )
 }
